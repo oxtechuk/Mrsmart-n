@@ -1136,7 +1136,7 @@
                             <!-- Right: Logo (Arabic) -->
                             <div class="main__logo">
                                 <a href="{{ route('front.index') }}">
-                                    <img src="{{ url('storage/images/' . $setting->logo) }}" alt="logo">
+                                    <img src="{{ url('storage/images/' . $setting->logo) }}" alt="logo" style="max-height: 48px; width: auto; object-fit: contain;">
                                 </a>
                             </div>
 
@@ -1214,7 +1214,7 @@
                             <!-- Left: Logo (English) -->
                             <div class="main__logo">
                                 <a href="{{ route('front.index') }}">
-                                    <img src="{{ url('storage/images/' . $setting->logo) }}" alt="logo">
+                                    <img src="{{ url('storage/images/' . $setting->logo) }}" alt="logo" style="max-height: 48px; width: auto; object-fit: contain;">
                                 </a>
                             </div>
 
@@ -1411,14 +1411,15 @@
 
                 <!-- Logo بدل الأيقونة -->
                 <div class="mb-3">
-                    <img src="https://mrsmartauto.com/storage/images/OM_1771692081FNwQUfCW.png"
+                    <img src="{{ url('storage/images/' . $setting->logo) }}"
                         alt="logo"
                        style="
-        width:190px;
-        height:190px;
+        width:120px;
+        height:auto;
         object-fit:contain;
         display:block;
         margin:0 auto;
+        filter: brightness(0) invert(1);
         ">
                 </div>
 

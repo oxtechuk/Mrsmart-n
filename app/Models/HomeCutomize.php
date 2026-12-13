@@ -9,6 +9,7 @@ class HomeCutomize extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        'hero_banner',
         'banner_first',
         'banner_secend',
         'banner_third',

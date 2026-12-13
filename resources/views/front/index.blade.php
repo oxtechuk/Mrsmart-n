@@ -14,7 +14,7 @@
         $new_products = App\Models\Item::with('category')->whereStatus(1)->where('is_type', 'new')->orderby('id', 'desc')->take(8)->get();
         $rating_products = App\Models\Item::with('category')->whereStatus(1)->where('is_type', 'feature')->orderby('id', 'desc')->take(8)->get();
         $mega_sale_products = App\Models\Item::with('category')->where('previous_price', '>', 0)->whereStatus(1)->orderby('id', 'desc')->take(10)->get();
-        $all_products = App\Models\Item::with('category')->whereStatus(1)->orderby('id', 'desc')->take(12)->get();
+        $all_products = App\Models\Item::with('category')->whereStatus(1)->orderby('id', 'desc')->take(8)->get();
     @endphp
 
     <!-- Start hero slider section -->
@@ -23,7 +23,7 @@
             <!-- Background Slider Layer -->
             <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
                 <div class="carousel-inner">
-                    @php $sliders = ['img1', 'img2', 'img3']; @endphp
+                    @php $sliders = ['img1', 'img2', 'img3', 'img4']; @endphp
                     @foreach($sliders as $key => $imgKey)
                         @if(isset($hero_banner[$imgKey]) && $hero_banner[$imgKey])
                             <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
@@ -53,14 +53,69 @@
 
     <style>
         .hero-slider-img {
-            height: 600px; 
+            width: 100%;
+            height: auto;
+            max-height: 75vh;
             object-fit: cover;
+            object-position: center;
+            display: block;
         }
         @media (max-width: 991px) {
             .hero-slider-img {
-                
-                height: auto; 
-                object-fit: contain;
+                max-height: 55vh;
+            }
+        }
+        @media (max-width: 575px) {
+            .hero-slider-img {
+                max-height: 45vh;
+            }
+        }
+
+        /* Product Tabs Styling */
+        .tab__btn--wrapper {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background: #f4f5f7;
+            padding: 6px;
+            border-radius: 50px;
+            border: 1px solid #e6e8ec;
+            margin: 0 auto 28px;
+        }
+        .tab__btn--item {
+            margin: 0 !important;
+        }
+        .tab__btn--link {
+            border: none !important;
+            background: transparent;
+            color: #495057;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .tab__btn--link:hover {
+            color: var(--brand-primary, #e31837);
+            background: rgba(227, 24, 55, 0.08);
+        }
+        .tab__btn--link.active {
+            background: var(--brand-primary, #e31837) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(227, 24, 55, 0.28);
+        }
+        @media (max-width: 767px) {
+            .tab__btn--wrapper {
+                border-radius: 16px;
+                padding: 6px;
+                gap: 6px;
+            }
+            .tab__btn--link {
+                font-size: 12px;
+                padding: 8px 14px;
             }
         }
 
@@ -446,12 +501,12 @@ p.text-white.h5.font-weight-light {
     <div class="promo-section py-5 section--bg bg-white reveal" data-anim="animate__zoomIn" >
         <div class="container">
             <div class="row">
-                @php $promo_banners = ['1', '2']; @endphp
+                @php $promo_banners = ['1', '2', '3', '4', '5', '6', '7']; @endphp
                 @foreach($promo_banners as $num)
                     @if(isset($banner_first['img' . $num]) && $banner_first['img' . $num])
-                        <div class="col-md-6 mb-4 reveal" data-anim="{{ $loop->first ? 'animate__fadeInLeft' : 'animate__fadeInRight' }}">
-                            <div class="promo-card position-relative overflow-hidden rounded text-white"
-                                style="background: #ffffffff; ">
+                        <div class="{{ ($loop->last && $loop->count % 2 != 0) ? 'col-12' : 'col-md-6' }} mb-4 reveal" data-anim="{{ $loop->first ? 'animate__fadeInLeft' : 'animate__fadeInRight' }}">
+                            <div class="promo-card position-relative overflow-hidden rounded-3 shadow-sm text-white"
+                                style="background: #ffffff;">
                                 <img src="{{ url('storage/images/' . $banner_first['img' . $num]) }}" alt="Promo"
                                     class="w-100 ">
                                 <div class="position-absolute top-50  translate-middle-y ps-5 p-4 text-start">

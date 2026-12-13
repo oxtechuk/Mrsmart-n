@@ -14,6 +14,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call([
+            CoreSetupSeeder::class,
+            RolesSeeder::class,
+            YearsTableSeeder::class,
+        ]);
+
         if (EmailTemplate::where('type', 'New Order Admin')->count() == 0) {
             $emailTemplete = new EmailTemplate();
             $emailTemplete->type = 'New Order Admin';
