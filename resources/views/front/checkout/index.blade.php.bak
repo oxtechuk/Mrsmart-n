@@ -1,0 +1,299 @@
+@extends('master.front')
+
+@section('title')
+    {{ __('Billing & Checkout') }}
+@endsection
+
+@section('content')
+    <div class="breadcrumb__section breadcrumb__bg" style="background: #f8f9fa; padding: 60px 0;">
+        <div class="container">
+            <div class="row row-cols-1">
+                <div class="col">
+                    <div class="breadcrumb__content text-center">
+                        <h1 class="breadcrumb__content--title mb-25">{{ __('Checkout') }}</h1>
+                        <ul class="breadcrumb__content--menu d-flex justify-content-center">
+                            <li class="breadcrumb__content--menu__items"><a href="{{ route('front.index') }}">{{ __('Home') }}</a></li>
+                            <li class="breadcrumb__content--menu__items"><span>{{ __('Checkout') }}</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Content-->
+    <div class="checkout__page--area section--padding">
+        <div class="container">
+            <div class="row">
+                <!-- Checkout Form Area -->
+                <div class="col-xl-7 col-lg-7">
+                    <div class="checkout__content--left">
+                        <div class="checkout__content--step section__shipping--address">
+                            <div class="section__header mb-30">
+                                <h3 class="section__header--title">{{ __('Billing Details') }}</h3>
+                                <p class="section__header--desc">{{ __('Please fill in your billing information below.') }}</p>
+                            </div>
+                            
+                            <form id="checkoutBilling" action="{{ route('front.checkout.store') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="single_page_checkout" value="1">
+                                
+                                <div class="row">
+                                    <div class="col-lg-6 mb-20">
+                                        <div class="checkout__input--list">
+                                            <label class="checkout__input--label" for="checkout-fn">{{ __('First Name') }} <span class="checkout__input--label__star">*</span></label>
+                                            <input class="checkout__input--field {{ $errors->has('bill_first_name') ? 'is-invalid' : '' }}" name="bill_first_name" type="text" 
+                                                id="checkout-fn" placeholder="{{ __('e.g. John') }}" value="{{ isset($user) ? $user->first_name : '' }}" required>
+                                            @error('bill_first_name')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 mb-20">
+                                        <div class="checkout__input--list">
+                                            <label class="checkout__input--label" for="checkout-ln">{{ __('Last Name') }} <span class="checkout__input--label__star">*</span></label>
+                                            <input class="checkout__input--field {{ $errors->has('bill_last_name') ? 'is-invalid' : '' }}" name="bill_last_name" type="text" 
+                                                id="checkout-ln" placeholder="{{ __('e.g. Doe') }}" value="{{ isset($user) ? $user->last_name : '' }}" required>
+                                            @error('bill_last_name')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 mb-20">
+                                        <div class="checkout__input--list">
+                                            <label class="checkout__input--label" for="checkout_email_billing">{{ __('E-mail Address') }} <span class="checkout__input--label__star">*</span></label>
+                                            <input class="checkout__input--field {{ $errors->has('bill_email') ? 'is-invalid' : '' }}" name="bill_email" type="email" 
+                                                id="checkout_email_billing" placeholder="{{ __('e.g. john@example.com') }}"
+                                                value="{{ isset($user) ? $user->email : '' }}" required>
+                                            @error('bill_email')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 mb-20">
+                                        <div class="checkout__input--list">
+                                            <label class="checkout__input--label" for="checkout-phone">{{ __('Phone Number') }} <span class="checkout__input--label__star">*</span></label>
+                                            <input class="checkout__input--field {{ $errors->has('bill_phone') ? 'is-invalid' : '' }}" name="bill_phone" type="text"
+                                                id="checkout-phone" placeholder="{{ __('e.g. +1 555 123 4567') }}"
+                                                value="{{ isset($user) ? $user->phone : '' }}" required>
+                                            @error('bill_phone')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+
+                                    @if (PriceHelper::CheckDigital())
+                                        <div class="col-12 mb-20">
+                                            <div class="checkout__input--list">
+                                                <label class="checkout__input--label" for="checkout-address1">{{ __('Street Address') }} <span class="checkout__input--label__star">*</span></label>
+                                                <input class="checkout__input--field {{ $errors->has('bill_address1') ? 'is-invalid' : '' }}" name="bill_address1" 
+                                                    type="text" id="checkout-address1" placeholder="{{ __('e.g. 123 Main St, Apt 4B') }}"
+                                                    value="{{ isset($user) ? $user->bill_address1 : '' }}" required>
+                                                @error('bill_address1')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 mb-20">
+                                            <div class="checkout__input--list">
+                                                <label class="checkout__input--label" for="checkout-city">{{ __('City') }} <span class="checkout__input--label__star">*</span></label>
+                                                <input class="checkout__input--field {{ $errors->has('bill_city') ? 'is-invalid' : '' }}" name="bill_city" type="text" 
+                                                    id="checkout-city" placeholder="{{ __('e.g. New York') }}"
+                                                    value="{{ isset($user) ? $user->bill_city : '' }}" required>
+                                                 @error('bill_city')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 mb-20">
+                                            <div class="checkout__input--list">
+                                                <label class="checkout__input--label" for="checkout-zip">{{ __('Zip / Postal Code') }} <span class="checkout__input--label__star">*</span></label>
+                                                <input class="checkout__input--field {{ $errors->has('bill_zip') ? 'is-invalid' : '' }}" name="bill_zip" type="text"
+                                                    id="checkout-zip" placeholder="{{ __('e.g. 10001') }}"
+                                                    value="{{ isset($user) ? $user->bill_zip : '' }}" required>
+                                                 @error('bill_zip')
+                                                    <div class="invalid-feedback">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 mb-20">
+                                            <div class="checkout__input--list">
+                                                <label class="checkout__input--label" for="checkout-country">{{ __('Country') }} <span class="checkout__input--label__star">*</span></label>
+                                                <div class="checkout__input--select__field">
+                                                    <select class="checkout__input--select" name="bill_country" id="checkout-country" required>
+                                                        <option selected disabled>{{ __('Choose Country') }}</option>
+                                                        @foreach (DB::table('countries')->get() as $country)
+                                                            <option value="{{ $country->name }}"
+                                                                {{ isset($user) && $user->bill_country == $country->name ? 'selected' : '' }}>
+                                                                {{ $country->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Order Summary (Moved Here) -->
+                        <div class="checkout__content--step mt-40">
+                            <div class="section__header mb-25">
+                                <h3 class="section__header--title">{{ __('Your Order') }}</h3>
+                            </div>
+                            
+                            <div class="checkout__order--summary">
+                                @foreach ($cart as $key => $item)
+                                    <div class="checkout__order--item d-flex align-items-center mb-20 pb-20" style="border-bottom: 1px solid #f0f0f0;">
+                                        <div class="checkout__order--thumbnail" style="width: 70px; height: 70px; flex-shrink: 0; border-radius: 10px; overflow: hidden; margin-right: 15px;">
+                                            <a href="{{ route('front.product', $item['slug']) }}">
+                                                <img src="{{ url('/storage/images/' . $item['photo']) }}" alt="product" style="width: 100%; height: 100%; object-fit: cover;">
+                                            </a>
+                                        </div>
+                                        <div class="checkout__order--content flex-grow-1">
+                                            <h4 class="checkout__order--title mb-1" style="font-size: 1rem; font-weight: 600;">
+                                                <a href="{{ route('front.product', $item['slug']) }}" class="text-dark">{{ Str::limit($item['name'], 40) }}</a>
+                                            </h4>
+                                            <span class="checkout__order--variant text-muted" style="font-size: 0.9rem;">{{ __('Qty') }}: {{ $item['qty'] }}</span>
+                                            @if(isset($item['attribute']['option_name']))
+                                                @foreach ($item['attribute']['option_name'] as $option_name)
+                                                    <span class="d-block text-muted" style="font-size: 0.85rem;">{{ $option_name }}</span>
+                                                @endforeach
+                                            @endif
+                                        </div>
+                                        @php
+                                            $totalAttributePrice = 0;
+                                            if (isset($item['attribute']['option_price'])) {
+                                                foreach ($item['attribute']['option_price'] as $option_price) { $totalAttributePrice += $option_price; }
+                                            }
+                                            $price = $item['main_price'] + $totalAttributePrice;
+                                        @endphp
+                                        <span class="checkout__order--price ml-auto" style="font-weight: 700; font-size: 1.1rem; color: var(--secondary-color);">{{ PriceHelper::setCurrencyPrice($price * $item['qty']) }}</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-xl-5 col-lg-5">
+                    @include('includes.single_checkout_sidebar', $cart)
+                    @include('includes.single_checkout_modal')
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('script')
+<style>
+    /* Premium Redesign Helper Styles */
+    .checkout__page--area { 
+        padding: 80px 0; 
+        background-color: #fdfdfd; 
+    }
+    
+    .checkout__content--left { 
+        background: #fff; 
+        border-radius: 20px; 
+        padding: 40px; 
+        box-shadow: 0 10px 40px rgba(0,0,0,0.03); 
+        border: 1px solid #f0f0f0;
+    }
+    
+    .section__header--title { 
+        font-weight: 800; 
+        font-size: 2rem; 
+        color: #111; 
+        margin-bottom: 10px; 
+        letter-spacing: -0.5px;
+    }
+    
+    .section__header--desc {
+        color: #666;
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+    
+    .checkout__input--label { 
+        font-weight: 600; 
+        font-size: 0.95rem; 
+        color: #444; 
+        margin-bottom: 10px; 
+        display: block;
+        letter-spacing: 0.2px;
+    }
+    
+    .checkout__input--field { 
+        border: 1.5px solid #eee; 
+        border-radius: 10px; 
+        padding: 0 20px; 
+        height: 55px; 
+        font-weight: 500; 
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+    
+    .checkout__input--field:focus { 
+        border-color: var(--secondary-color); 
+        box-shadow: 0 0 15px rgba(255,106,0,0.1); 
+        outline: none; 
+    }
+    
+    .checkout__input--select { 
+        border: 1.5px solid #eee; 
+        border-radius: 10px; 
+        width: 100%; 
+        height: 55px; 
+        padding: 0 20px; 
+        appearance: none; 
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") no-repeat right 20px center;
+        font-weight: 500;
+        font-size: 1rem;
+    }
+    
+    .checkout__input--select:focus {
+        border-color: var(--secondary-color); 
+        box-shadow: 0 0 15px rgba(255,106,0,0.1); 
+        outline: none;
+    }
+    
+    /* RTL Support for Select Background */
+    [dir="rtl"] .checkout__input--select { 
+        background-position: left 20px center; 
+    }
+    
+    /* Order Summary Styling */
+    .checkout__order--summary {
+        background: #fafafa;
+        border-radius: 15px;
+        padding: 25px;
+    }
+    
+    .checkout__order--item:last-child {
+        border-bottom: none !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    
+    /* Spacing improvements */
+    .mb-20 { margin-bottom: 20px !important; }
+    .mt-20 { margin-top: 20px !important; }
+    .mt-25 { margin-top: 25px !important; }
+    .mt-30 { margin-top: 30px !important; }
+    .mt-40 { margin-top: 40px !important; }
+    .mb-25 { margin-bottom: 25px !important; }
+    .mb-30 { margin-bottom: 30px !important; }
+    
+    /* Text spacing */
+    body, p, span, label, input, select {
+        letter-spacing: 0.3px;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        letter-spacing: -0.5px;
+    }
+</style>
+@endsection
