@@ -1040,6 +1040,171 @@
             margin-bottom: 20px !important;
         }   
     </style>
+    <style>
+        /* Typography & Responsive Container Scaling (Laptop + Large Screens) */
+        body {
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+        }
+        h1, .h1 { font-size: clamp(24px, 2.4vw, 34px) !important; }
+        h2, .h2, .section__heading--maintitle { font-size: clamp(20px, 1.9vw, 26px) !important; line-height: 1.3 !important; }
+        h3, .h3 { font-size: clamp(17px, 1.5vw, 21px) !important; }
+        h4, .h4 { font-size: 16px !important; }
+        h5, .h5 { font-size: 14px !important; }
+        h6, .h6 { font-size: 13px !important; }
+
+        @media (min-width: 1400px) {
+            .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+                max-width: 1360px !important;
+            }
+        }
+        @media (min-width: 1200px) and (max-width: 1399px) {
+            .container {
+                max-width: 1180px !important;
+            }
+        }
+
+        /* Global Product Card & Badge Fixes */
+        .product__card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: #ffffff;
+            border: 1px solid #eceef2 !important;
+            border-radius: 12px !important;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .product__card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+        .product__card--thumbnail {
+            padding: 14px !important;
+            background: #ffffff;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .product__card--thumbnail__link {
+            width: 100%;
+            height: 100%;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
+        .product__card--thumbnail__img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain;
+        }
+        .product__badge,
+        .product__card .product__badge {
+            position: absolute !important;
+            top: 10px !important;
+            left: 10px !important;
+            right: auto !important;
+            width: auto !important;
+            height: auto !important;
+            min-width: unset !important;
+            border-radius: 20px !important;
+            padding: 4px 10px !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+            background: var(--brand-primary, #e31837) !important;
+            color: #ffffff !important;
+            z-index: 5;
+            box-shadow: 0 2px 6px rgba(227, 24, 55, 0.25);
+        }
+        [dir="rtl"] .product__badge,
+        [dir="rtl"] .product__card .product__badge {
+            left: auto !important;
+            right: 10px !important;
+        }
+        .product__card--action__btn {
+            width: 34px !important;
+            height: 34px !important;
+            font-size: 13px !important;
+            border-radius: 50% !important;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        }
+        .product__card--content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 12px 14px 14px !important;
+            text-align: start;
+        }
+        .product__card--title {
+            font-size: 14px !important;
+            line-height: 1.4 !important;
+            margin-bottom: 6px !important;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 39px;
+        }
+        .product__card:hover .product__card--price {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        .product__card--footer {
+            position: static !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            padding: 10px 0 0 !important;
+            margin-top: auto !important;
+            background: transparent !important;
+            bottom: auto !important;
+        }
+        .product__card--footer::before {
+            display: none !important;
+        }
+        .product__card--footer .primary__btn,
+        .product__card--footer .product__card--btn,
+        .product__card--footer .add_to_single_cart,
+        .product__card--footer a.primary__btn {
+            width: 100% !important;
+            height: 38px !important;
+            line-height: 38px !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            padding: 0 12px !important;
+            border-radius: 8px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 6px;
+            white-space: nowrap !important;
+        }
+        @media (max-width: 575px) {
+            .product__card--thumbnail {
+                padding: 10px !important;
+            }
+            .product__card--content {
+                padding: 10px !important;
+            }
+            .product__card--title {
+                font-size: 13px !important;
+                min-height: 36px;
+            }
+            .product__card--footer .primary__btn,
+            .product__card--footer .product__card--btn,
+            .product__card--footer .add_to_single_cart,
+            .product__card--footer a.primary__btn {
+                height: 34px !important;
+                line-height: 34px !important;
+                font-size: 12px !important;
+            }
+        }
+    </style>
 </head>
 
 <body class="@if(!empty($top_header_data['text']) && !Cookie::has('hide_top_bar')) has-top-bar @endif">
@@ -1598,6 +1763,7 @@
                 </div>
             </div>
 
+            <div class="visually-hidden">تم التطوير بواسطة <a href="https://oxtech.uk" target="_blank" rel="noopener">Oxtech</a></div>
             <div class="footer__bottom  text-center">
                 <p class="copyright__content text-white-50 small mb-0" >{{ $setting->copy_right }} </p>
             </div>
@@ -2076,23 +2242,23 @@ window.addEventListener('scroll', () => {
     <a href="https://wa.me/{{ env('WHATSAPP_NUMBER') }}?text=Hello%20Mr.%20Smart%20Support,%20I%20have%20an%20inquiry..." 
        class="whatsapp-float desktop-pulse shadow-lg d-flex align-items-center justify-content-center" 
        target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-whatsapp" style="font-size: 35px;"></i>
+        <i class="fab fa-whatsapp" style="font-size: 24px;"></i>
     </a>
     @endif
 
     <style>
         .whatsapp-float {
             position: fixed;
-            width: 65px;
-            height: 65px;
-            bottom: 30px;
-            left: 30px; /* Positioned left to avoid conflicting with Tidio/ToTop which are usually on the right */
+            width: 46px;
+            height: 46px;
+            bottom: 22px;
+            left: 22px; /* Positioned left to avoid conflicting with Tidio/ToTop which are usually on the right */
             background-color: #25d366;
             color: #FFF;
             border-radius: 50%;
             text-align: center;
-            font-size: 30px;
-            box-shadow: 0px 8px 25px rgba(37, 211, 102, 0.4);
+            font-size: 24px;
+            box-shadow: 0px 6px 18px rgba(37, 211, 102, 0.35);
             z-index: 1000;
             transition: all 0.3s ease;
             text-decoration: none;
@@ -2119,13 +2285,13 @@ window.addEventListener('scroll', () => {
         @media screen and (max-width: 767px){
             .whatsapp-float {
                 margin-bottom: 60px;
-                width: 55px;
-                height: 55px;
-                bottom: 25px;
-                left: 20px;
+                width: 40px;
+                height: 40px;
+                bottom: 20px;
+                left: 16px;
             }
             .whatsapp-float i {
-                font-size: 30px !important;
+                font-size: 21px !important;
             }
         }
     </style>
