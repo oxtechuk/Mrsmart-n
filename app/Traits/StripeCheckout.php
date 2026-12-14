@@ -33,9 +33,9 @@ trait StripeCheckout
     public function __construct()
     {
         $data = PaymentSetting::whereUniqueKeyword('stripe')->first();
-        $paydata = $data->convertJsonData();
-        Config::set('services.stripe.key', $paydata['key']);
-        Config::set('services.stripe.secret', $paydata['secret']);
+        $paydata = $data ? $data->convertJsonData() : [];
+        Config::set('services.stripe.key', $paydata['key'] ?? '');
+        Config::set('services.stripe.secret', $paydata['secret'] ?? '');
     }
 
     public function stripeSubmit($data)

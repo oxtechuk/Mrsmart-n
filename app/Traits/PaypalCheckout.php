@@ -33,12 +33,12 @@ trait PaypalCheckout
     public function __construct()
     {
         $data = PaymentSetting::whereUniqueKeyword('paypal')->first();
-        $paydata = $data->convertJsonData();
+        $paydata = $data ? $data->convertJsonData() : [];
 
         $this->gateway = Omnipay::create('PayPal_Rest');
-        $this->gateway->setClientId($paydata['client_id']);
-        $this->gateway->setSecret($paydata['client_secret']);
-        $this->gateway->setTestMode($paydata['check_sandbox'] == 1 ? true : false);
+        $this->gateway->setClientId($paydata['client_id'] ?? '');
+        $this->gateway->setSecret($paydata['client_secret'] ?? '');
+        $this->gateway->setTestMode(($paydata['check_sandbox'] ?? 1) == 1 ? true : false);
     }
 
     public function paypalSubmit($data)
