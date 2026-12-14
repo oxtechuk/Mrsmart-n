@@ -601,7 +601,7 @@
                                             <label for="name">{{ __('Image 1') }} *</label>
                                             <br>
                                             <img class="admin-img"
-                                                src="{{  url('/storage/images/' . $third_banner['img1']) }}"
+                                                src="{{ isset($third_banner['img1']) ? url('/storage/images/' . $third_banner['img1']) : asset('storage/images/placeholder.png') }}"
                                                 alt="No Image Found">
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
@@ -630,7 +630,7 @@
                                             <label for="url">{{ __('URL 1') }} *</label>
                                             <input type="text" name="url1" class="form-control" id="url1"
                                                 placeholder="{{ __('Enter Banner Url') }}"
-                                                value="{{$third_banner['url1']}}">
+                                                value="{{ isset($third_banner['url1']) ? $third_banner['url1'] : '' }}">
                                         </div>
                                         <hr>
 
@@ -640,7 +640,7 @@
                                             <label for="name">{{ __('Image 2') }} *</label>
                                             <br>
                                             <img class="admin-img"
-                                                src="{{  url('/storage/images/' . $third_banner['img2']) }}"
+                                                src="{{ isset($third_banner['img2']) ? url('/storage/images/' . $third_banner['img2']) : asset('storage/images/placeholder.png') }}"
                                                 alt="No Image Found">
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
@@ -669,7 +669,7 @@
                                             <label for="url">{{ __('URL 2') }} *</label>
                                             <input type="text" name="url2" class="form-control" id="url2"
                                                 placeholder="{{ __('Enter Banner Url') }}"
-                                                value="{{$third_banner['url2']}}">
+                                                value="{{ isset($third_banner['url2']) ? $third_banner['url2'] : '' }}">
                                         </div>
                                     </div>
 
