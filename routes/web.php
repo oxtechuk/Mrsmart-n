@@ -718,6 +718,14 @@ Route::group(['middleware' => 'maintainance'], function () {
 Route::get('/website/maintainance', 'Front\FrontendController@maintainance')->name('front.maintainance');
 Route::get('/updater/finalize', 'Front\FrontendController@finalize');
 
+// Unprefixed AJAX fallbacks for frontend scripts using mainurl without /{lang}
+Route::group(['middleware' => ['web', 'localize']], function () {
+    Route::get('/product/add/cart', 'Front\CartController@addToCart');
+    Route::get('/compare/product/{id}', 'Front\CompareController@compare');
+    Route::get('/header/cart/load', 'Front\CartController@headerCartLoad');
+    Route::get('/main/cart/load', 'Front\CartController@CartLoad');
+});
+
 
 // run queue word route after finish all task then stop
 Route::get('/run/queue', function () {

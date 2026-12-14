@@ -897,36 +897,44 @@
 
         // Drift Zoom
         const zoomPane = document.querySelector('.zoom-pane-container');
-        document.querySelectorAll('.zoom-img').forEach(img => {
-            new Drift(img, {
-                paneContainer: zoomPane,
-                inlinePane: 900,
-                containInline: true,
-                hoverBoundingBox: true,
-                hoverDelay: 50,
-                zoomFactor: 2,
-                onShow: () => {
-                    zoomPane.style.display = 'block';
-                },
-                onHide: () => {
-                    zoomPane.style.display = 'none';
-                }
+        if (zoomPane && typeof Drift !== 'undefined') {
+            document.querySelectorAll('.zoom-img').forEach(img => {
+                new Drift(img, {
+                    paneContainer: zoomPane,
+                    inlinePane: 900,
+                    containInline: true,
+                    hoverBoundingBox: true,
+                    hoverDelay: 50,
+                    zoomFactor: 2,
+                    onShow: () => {
+                        zoomPane.style.display = 'block';
+                    },
+                    onHide: () => {
+                        zoomPane.style.display = 'none';
+                    }
+                });
             });
-        });
+        }
 
         // Price Installments update
+        const mainPriceEl = document.getElementById('main_price');
         function updateInstallments() {
-            let priceText = document.getElementById('main_price').innerText;
+            if (!mainPriceEl) return;
+            let priceText = mainPriceEl.innerText;
             priceText = priceText.replace(/,/g, '');
             let priceVal = parseFloat(priceText.replace(/[^0-9.]/g, ''));
             if(isNaN(priceVal)) return;
 
-            document.getElementById('tabby_price').innerText = (priceVal/4).toFixed(2);
-            document.getElementById('tamara_price').innerText = (priceVal/3).toFixed(2);
+            const tabbyEl = document.getElementById('tabby_price');
+            const tamaraEl = document.getElementById('tamara_price');
+            if (tabbyEl) tabbyEl.innerText = (priceVal/4).toFixed(2);
+            if (tamaraEl) tamaraEl.innerText = (priceVal/3).toFixed(2);
         }
         updateInstallments();
-        const observer = new MutationObserver(updateInstallments);
-        observer.observe(document.getElementById('main_price'), { childList: true, characterData: true, subtree: true });
+        if (mainPriceEl) {
+            const observer = new MutationObserver(updateInstallments);
+            observer.observe(mainPriceEl, { childList: true, characterData: true, subtree: true });
+        }
         
         // Add to Cart & Buy Now events are globally delegated in myscript.js via #add_to_cart and #but_to_cart
 
