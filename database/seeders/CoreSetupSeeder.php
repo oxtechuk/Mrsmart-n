@@ -111,7 +111,7 @@ class CoreSetupSeeder extends Seeder
             ]);
             $spotBanner = json_encode([
                 'img1' => 'OM_1776147170mAPyH5lL.png',
-                'hotspots' => [],
+                'hotspots' => '[]',
                 'sidebar_products' => [1, 2, 3, 4],
             ]);
             $searchBanner = json_encode([

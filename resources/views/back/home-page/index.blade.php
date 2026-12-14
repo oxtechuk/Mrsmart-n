@@ -830,7 +830,7 @@
                                                 </table>
                                             </div>
                                             <input type="hidden" name="hotspots" id="campaign_hotspots_input"
-                                                value="{{ isset($campaign_banner['hotspots']) ? $campaign_banner['hotspots'] : '[]' }}">
+                                                value="{{ isset($campaign_banner['hotspots']) ? (is_array($campaign_banner['hotspots']) ? json_encode($campaign_banner['hotspots']) : $campaign_banner['hotspots']) : '[]' }}">
                                         </div>
                                     </div>
 
