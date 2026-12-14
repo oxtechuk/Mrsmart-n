@@ -33,7 +33,7 @@ class CartController extends Controller
         } else {
             $cart = [];
         }
-        return view('front.shop.cart', [
+        return view('front.catalog.cart', [
             'cart' => $cart
         ]);
     }
