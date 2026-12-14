@@ -119,6 +119,20 @@
         <h4 class="text-section">{{ __('General') }}</h4>
     </li>
 
+    <li class="nav-item {{ request()->routeIs('back.homePage') ? 'active' : '' }}">
+        <a href="{{ route('back.homePage') }}">
+            <i class="fas fa-images"></i>
+            <p>{{ __('Home Page') }}</p>
+        </a>
+    </li>
+
+    <li class="nav-item {{ request()->routeIs('back.slider.*') ? 'active' : '' }}">
+        <a href="{{ route('back.slider.index') }}">
+            <i class="fas fa-sliders-h"></i>
+            <p>{{ __('Sliders') }}</p>
+        </a>
+    </li>
+
     <li class="nav-item {{ request()->routeIs('back.setting.*') ? 'active' : '' }}">
         <a href="{{ route('back.setting.system') }}">
             <i class="fas fa-cog"></i>
