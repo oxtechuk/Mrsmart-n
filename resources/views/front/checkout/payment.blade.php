@@ -149,44 +149,46 @@
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
                                         @php
-                                            $free_shipping = DB::table('shipping_services')->whereStatus(1)->whereIsCondition(1)->first();
+                                            $shipping_services = \Illuminate\Support\Facades\Schema::hasTable('shipping_services')
+                                                ? DB::table('shipping_services')->whereStatus(1)->get()
+                                                : collect();
                                         @endphp
                                         
-                                        <label class="text-muted small font-weight-bold text-uppercase mb-2" style="letter-spacing: 0.5px;">
-                                            <i class="fas fa-shipping-fast mr-1"></i>{{ __('Shipping Method') }}
+                                        <label class="text-muted small font-weight-bold text-uppercase mb-2 d-block" style="letter-spacing: 0.5px;">
+                                            <i class="fas fa-shipping-fast me-1"></i>{{ __('Shipping Method') }}
                                         </label>
-                                        <select name="shipping_id" class="form-control form-control-lg" id="shipping_id_select" required 
-                                                style="border-radius: 12px; border: 2px solid #e9ecef; font-weight: 600;">
+                                        <select name="shipping_id" class="form-select form-control w-100" id="shipping_id_select" required 
+                                                style="border-radius: 12px; border: 2px solid #e9ecef; font-weight: 600; min-height: 48px; padding: 10px 14px; font-size: 14px;">
                                             <option value="" selected disabled>{{ __('Select Shipping Method') }}</option>
-                                            @foreach (DB::table('shipping_services')->whereStatus(1)->get() as $shipping)
-                                                @if ($shipping->id == 1 && isset($free_shipping) && $free_shipping->minimum_price <= $cart_total)
-                                                    <option value="{{ $shipping->id }}" data-href="{{ route('front.shipping.setup') }}">
-                                                        {{ $shipping->title }}
-                                                    </option>
-                                                @else
-                                                    @if ($shipping->id != 1 && $free_shipping->minimum_price >= $cart_total)
+                                            @foreach ($shipping_services as $shipping)
+                                                @if (isset($shipping->is_condition) && $shipping->is_condition == 1)
+                                                    @if ($shipping->minimum_price <= $cart_total)
                                                         <option value="{{ $shipping->id }}" data-href="{{ route('front.shipping.setup') }}">
-                                                            {{ $shipping->title }} ({{ PriceHelper::setCurrencyPrice($shipping->price) }})
+                                                            {{ $shipping->title }} ({{ $shipping->price > 0 ? PriceHelper::setCurrencyPrice($shipping->price) : __('Free') }})
                                                         </option>
                                                     @endif
+                                                @else
+                                                    <option value="{{ $shipping->id }}" data-href="{{ route('front.shipping.setup') }}">
+                                                        {{ $shipping->title }} ({{ $shipping->price > 0 ? PriceHelper::setCurrencyPrice($shipping->price) : __('Free') }})
+                                                    </option>
                                                 @endif
                                             @endforeach
                                         </select>
                                         <small class="text-primary shipping_message mt-2 d-block">
-                                            <i class="fas fa-info-circle mr-1"></i>{{ __('Please select shipping method') }}
+                                            <i class="fas fa-info-circle me-1"></i>{{ __('Please select shipping method') }}
                                         </small>
                                         @error('shipping_id')
-                                            <p class="text-danger shipping_message mt-2"><i class="fas fa-exclamation-circle mr-1"></i>{{ $message }}</p>
+                                            <p class="text-danger shipping_message mt-2"><i class="fas fa-exclamation-circle me-1"></i>{{ $message }}</p>
                                         @enderror
                                     </div>
 
                                     <div class="col-md-6 mb-3">
-                                        @if (DB::table('states')->whereStatus(1)->count() > 0)
-                                            <label class="text-muted small font-weight-bold text-uppercase mb-2" style="letter-spacing: 0.5px;">
-                                                <i class="fas fa-map-marked-alt mr-1"></i>{{ __('Shipping State') }}
+                                        @if (\Illuminate\Support\Facades\Schema::hasTable('states') && DB::table('states')->whereStatus(1)->count() > 0)
+                                            <label class="text-muted small font-weight-bold text-uppercase mb-2 d-block" style="letter-spacing: 0.5px;">
+                                                <i class="fas fa-map-marked-alt me-1"></i>{{ __('Shipping State') }}
                                             </label>
-                                            <select name="state_id" class="form-control form-control-lg" id="state_id_select" required
-                                                    style="border-radius: 12px; border: 2px solid #e9ecef; font-weight: 600;">
+                                            <select name="state_id" class="form-select form-control w-100" id="state_id_select" required
+                                                    style="border-radius: 12px; border: 2px solid #e9ecef; font-weight: 600; min-height: 48px; padding: 10px 14px; font-size: 14px;">
                                                 <option value="" selected disabled>{{ __('Select Shipping State') }}</option>
                                                 @foreach (DB::table('states')->whereStatus(1)->get() as $state)
                                                     <option value="{{ $state->id }}" data-href="{{ route('front.state.setup') }}"
@@ -201,10 +203,10 @@
                                                 @endforeach
                                             </select>
                                             <small class="text-primary state_message mt-2 d-block">
-                                                <i class="fas fa-info-circle mr-1"></i>{{ __('Please select shipping state') }}
+                                                <i class="fas fa-info-circle me-1"></i>{{ __('Please select shipping state') }}
                                             </small>
                                             @error('state_id')
-                                                <p class="text-danger state_message mt-2"><i class="fas fa-exclamation-circle mr-1"></i>{{ $message }}</p>
+                                                <p class="text-danger state_message mt-2"><i class="fas fa-exclamation-circle me-1"></i>{{ $message }}</p>
                                             @enderror
                                         @endif
                                     </div>
@@ -245,11 +247,29 @@
                                                  onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'">
                                                 <!-- Payment Gateway Image -->
                                                 <div class="payment-image-wrapper p-4 text-center" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); min-height: 150px; display: flex; align-items: center; justify-content: center;">
-                                                    <img src="{{ url('/storage/images/' . $gateway->photo) }}" 
-                                                         alt="{{ $gateway->name }}" 
-                                                         title="{{ $gateway->name }}"
-                                                         class="img-fluid"
-                                                         style="max-height: 80px; max-width: 100%; object-fit: contain;">
+                                                    @php
+                                                        $hasGatewayPhoto = !empty($gateway->photo) && file_exists(public_path('storage/images/' . $gateway->photo));
+                                                        $gatewayIcon = match($gateway->unique_keyword) {
+                                                            'cod' => 'fas fa-money-bill-wave',
+                                                            'bank' => 'fas fa-university',
+                                                            'stripe' => 'fab fa-cc-stripe',
+                                                            'paypal' => 'fab fa-paypal',
+                                                            'tabby', 'tamara' => 'fas fa-calendar-check',
+                                                            default => 'fas fa-credit-card',
+                                                        };
+                                                    @endphp
+                                                    @if($hasGatewayPhoto)
+                                                        <img src="{{ url('/storage/images/' . $gateway->photo) }}"
+                                                             alt="{{ $gateway->name }}"
+                                                             title="{{ $gateway->name }}"
+                                                             class="img-fluid"
+                                                             style="max-height: 80px; max-width: 100%; object-fit: contain;">
+                                                    @else
+                                                        <div class="d-flex align-items-center justify-content-center rounded-circle shadow-sm"
+                                                             style="width: 76px; height: 76px; background: #fff; color: var(--brand-primary);">
+                                                            <i class="{{ $gatewayIcon }}" style="font-size: 32px;"></i>
+                                                        </div>
+                                                    @endif
                                                 </div>
                                                 <!-- Payment Gateway Name -->
                                                 <div class="card-body text-center p-3" style="background: white;">
