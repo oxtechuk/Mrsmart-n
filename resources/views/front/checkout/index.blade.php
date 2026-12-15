@@ -370,7 +370,15 @@
                                         $selected_country = $user->bill_country ?? ($billing['bill_country'] ?? '');
                                     @endphp
                                     <select name="bill_country" required style="padding-left: 50px;" autocomplete="country-name">
-                                        @foreach (DB::table('countries')->where('name', 'United Arab Emirates')->get() as $country)
+                                        @php
+                                            $countries = \Illuminate\Support\Facades\Schema::hasTable('countries')
+                                                ? DB::table('countries')->where('name', 'United Arab Emirates')->get()
+                                                : collect([(object)['name' => 'United Arab Emirates']]);
+                                            if ($countries->isEmpty()) {
+                                                $countries = collect([(object)['name' => 'United Arab Emirates']]);
+                                            }
+                                        @endphp
+                                        @foreach ($countries as $country)
                                             <option value="{{ $country->name }}" selected>{{ $country->name }}</option>
                                         @endforeach
                                     </select>

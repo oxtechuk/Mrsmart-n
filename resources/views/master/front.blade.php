@@ -825,38 +825,92 @@
             }
         }
 
-        /* Dynamic Header Scroll Effect */
+        /* Dynamic Header Scroll Effect - Trendyol Compact Style */
         .main__header {
-            padding-top: 20px !important;
+            padding: 8px 0 !important;
             background: #ffffff;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .main__header--inner {
+            min-height: 48px;
         }
 
         .sticky-header.is-sticky .main__header {
-            padding-top: 5px !important;
-            padding-bottom: 5px !important;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 6px 0 !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
 
         .sticky-header.is-sticky .main__header--inner {
-            padding-top: 8px !important;
-            padding-bottom: 8px !important;
+            min-height: 44px;
         }
 
         /* Logo Shrink Effect on Scroll */
         .main__logo img {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            max-height: 125px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 44px;
+            width: auto;
+            object-fit: contain;
         }
 
         .sticky-header.is-sticky .main__logo img {
-            max-height: 85px !important;
+            max-height: 38px !important;
+        }
+
+        /* Trendyol-style Compact Search Bar */
+        .header__search {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .trendyol-search-box {
+            background: #f3f3f3;
+            border: 1.5px solid transparent;
+            border-radius: 8px;
+            height: 40px;
+            padding: 0 14px;
+            transition: all 0.2s ease;
+        }
+
+        .trendyol-search-box:focus-within {
+            background: #ffffff;
+            border-color: var(--brand-primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .trendyol-search-box .input-search {
+            font-size: 13.5px;
+            color: #333;
+            background: transparent;
+        }
+
+        .trendyol-search-box .input-search::placeholder {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .header__account--btn {
+            color: #333 !important;
+            transition: color 0.2s ease;
+            text-decoration: none;
+        }
+
+        .header__account--btn:hover {
+            color: var(--brand-primary) !important;
+        }
+
+        .main-content-wrapper {
+            margin-top: 96px;
         }
 
         @media (max-width: 991px) {
-            .main__header { padding-top: 10px; }
-            .main__logo img { max-height: 80px; }
-            .sticky-header.is-sticky .main__logo img { max-height: 60px !important; }
+            .main__header { padding: 8px 0 !important; }
+            .main__logo img { max-height: 38px; }
+            .sticky-header.is-sticky .main__logo img { max-height: 34px !important; }
+            .main-content-wrapper { margin-top: 94px; }
+        }
 
         /* Newsletter placeholder fix */
         .subscriber-form input::placeholder {
@@ -1292,82 +1346,80 @@
         <header class="header__section sticky-header shadow-sm" style="background: var(--brand-primary);">
             <!-- Main Header: Logo, Search, Icons -->
             <div class="main__header">
-                <div class="container-fluid">
-                    <div class="main__header--inner d-flex justify-content-between align-items-center " style="    padding-top: 20px; !important">
+                <div class="container">
+                    <div class="main__header--inner d-flex justify-content-between align-items-center gap-3">
 
                         @if(app()->getLocale() == 'ar')
                             {{-- Arabic: Logo RIGHT (first), Search MIDDLE, Icons LEFT (last) --}}
 
                             <!-- Right: Logo (Arabic) -->
-                            <div class="main__logo">
+                            <div class="main__logo flex-shrink-0">
                                 <a href="{{ route('front.index') }}">
-                                    <img src="{{ url('storage/images/' . $setting->logo) }}" alt="logo" style="max-height: 48px; width: auto; object-fit: contain;">
+                                    <img src="{{ url('storage/images/' . $setting->logo) }}" alt="logo">
                                 </a>
                             </div>
 
                             <!-- Middle: Search Bar (Arabic) -->
-                            <div class="header__search d-none d-lg-block flex-grow-1 mx-4" style="font-size: 15px;">
+                            <div class="header__search d-none d-lg-block">
                                 <form action="{{ route('front.shop') }}" method="GET" class="position-relative main_search_form">
-                                    <div class="input-group overflow-hidden align-items-center px-3 gap-2" style="border: 2px solid var(--brand-primary); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); height: 50px;">
-                                        <i class="fas fa-search" style="color: var(--brand-primary); font-size: 18px;"></i>
+                                    <div class="input-group overflow-hidden align-items-center gap-2 trendyol-search-box">
+                                        <i class="fas fa-search" style="color: var(--brand-primary); font-size: 15px;"></i>
                                         
                                         <div class="flex-grow-1 position-relative h-100">
                                             <input type="text" name="search" class="form-control border-0 h-100 px-0 input-search shadow-none" autocomplete="off" 
-                                                placeholder="{{ __('I am looking for...') }}" style="font-size: 15px; background: transparent;">
+                                                placeholder="{{ __('I am looking for...') }}">
                                             <div class="search-suggestions-container d-none"></div>
                                         </div>
 
-                                        <i class="fas fa-times-circle text-muted" style="font-size: 16px; cursor: pointer; visibility: hidden;" id="clearSearch"></i>
-
-                                     
+                                        <i class="fas fa-times-circle text-muted" style="font-size: 14px; cursor: pointer; visibility: hidden;" id="clearSearch"></i>
                                     </div>
                                 </form>
                             </div>
 
                             <!-- Left: Account & Cart Icons (Arabic) -->
-                            <div class="header__account">
-                                <ul class="header__account--wrapper d-flex align-items-center list-unstyled mb-0 gap-3">
+                            <div class="header__account flex-shrink-0">
+                                <ul class="header__account--wrapper d-flex align-items-center list-unstyled mb-0 gap-3 gap-lg-4">
 
                                     <li class="header__account--items">
                                         @if(Auth::user())
-                                            <a class="header__account--btn d-flex align-items-center gap-2" style="color: var(--brand-primary);" href="{{ route('user.dashboard') }}">
-                                                <i class="fa-regular fa-user" style="font-size: 20px;"></i>
-                                                <div class="d-none d-xl-block">
-                                                    <span class="d-block small lh-1">{{ __('My Account') }}</span>
-                                                    <b class="small">{{ Auth::user()->first_name }}</b>
+                                            <a class="header__account--btn d-flex align-items-center gap-2" href="{{ route('user.dashboard') }}">
+                                                <i class="fa-regular fa-user" style="font-size: 18px;"></i>
+                                                <div class="d-none d-xl-block lh-sm">
+                                                    <span class="d-block" style="font-size: 11px; color: #777;">{{ __('My Account') }}</span>
+                                                    <b style="font-size: 12px;">{{ Auth::user()->first_name }}</b>
                                                 </div>
                                             </a>
                                         @else
-                                            <a class="header__account--btn d-flex align-items-center gap-2" style="color: var(--brand-primary);" href="{{ route('user.login') }}">
-                                                <i class="fa-regular fa-user" style="font-size: 20px;"></i>
-                                                <div class="d-none d-xl-block">
-                                                    <span class="d-block small lh-1">{{ __('Login') }}</span>
-                                                    <b class="small">{{ __('Register') }}</b>
+                                            <a class="header__account--btn d-flex align-items-center gap-2" href="{{ route('user.login') }}">
+                                                <i class="fa-regular fa-user" style="font-size: 18px;"></i>
+                                                <div class="d-none d-xl-block lh-sm">
+                                                    <span class="d-block" style="font-size: 11px; color: #777;">{{ __('Login') }}</span>
+                                                    <b style="font-size: 12px;">{{ __('Register') }}</b>
                                                 </div>
                                             </a>
                                         @endif
                                     </li>
                                     <li class="header__account--items position-relative">
-                                        <a class="header__account--btn" style="color: var(--brand-primary);" href="{{ route('front.cart') }}">
-                                            <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
-                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white cart_count" style="font-size: 10px; min-width: 18px; padding: 4px; background: var(--brand-primary);">{{ Session::has('cart') ? count(Session::get('cart')) : '0' }}</span>
+                                        <a class="header__account--btn" href="{{ route('front.cart') }}">
+                                            <i class="fa-solid fa-cart-shopping" style="font-size: 18px;"></i>
+                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white cart_count" style="font-size: 10px; min-width: 17px; padding: 3px 4px; background: var(--brand-primary);">{{ Session::has('cart') ? count(Session::get('cart')) : '0' }}</span>
                                         </a>
                                     </li>
                                     <li class="header__account--items position-relative">
-                                        <a class="header__account--btn" style="color: var(--brand-primary);" href="{{ route('user.wishlist.index') }}">
-                                            <i class="fa-regular fa-heart" style="font-size: 20px;"></i>
-                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white wishlist_count" style="font-size: 10px; min-width: 18px; padding: 4px; background: var(--brand-primary);">{{ (Auth::check() && method_exists(Auth::user(), 'wishlistCount')) ? Auth::user()->wishlistCount() : '0' }}</span>
+                                        <a class="header__account--btn" href="{{ route('user.wishlist.index') }}">
+                                            <i class="fa-regular fa-heart" style="font-size: 18px;"></i>
+                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white wishlist_count" style="font-size: 10px; min-width: 17px; padding: 3px 4px; background: var(--brand-primary);">{{ (Auth::check() && method_exists(Auth::user(), 'wishlistCount')) ? Auth::user()->wishlistCount() : '0' }}</span>
                                         </a>
                                     </li>
                                     <li class="header__account--items position-relative">
-                                        <a class="header__account--btn" style="color: var(--brand-primary);" href="{{ route('fornt.compare.index') }}">
-                                            <i class="fa-solid fa-rotate" style="font-size: 20px;"></i>
-                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white compare_count" id="compare_count" style="font-size: 10px; min-width: 18px; padding: 4px; background: var(--brand-primary);">{{ Session::has('compare') ? count(Session::get('compare')) : '0' }}</span>
+                                        <a class="header__account--btn" href="{{ route('fornt.compare.index') }}">
+                                            <i class="fa-solid fa-rotate" style="font-size: 18px;"></i>
+                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white compare_count" id="compare_count" style="font-size: 10px; min-width: 17px; padding: 3px 4px; background: var(--brand-primary);">{{ Session::has('compare') ? count(Session::get('compare')) : '0' }}</span>
                                         </a>
                                     </li>
                                     <li class="header__account--items d-lg-none ms-1">
                                         <button class="btn p-0 border-0 shadow-none" style="color: var(--brand-primary);" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenuOffcanvas">
-                                            <i class="fa-solid fa-bars" style="font-size: 24px;"></i>
+                                            <i class="fa-solid fa-bars" style="font-size: 22px;"></i>
                                         </button>
                                     </li>
                                 </ul>
@@ -1377,73 +1429,73 @@
                             {{-- English: Logo LEFT (first), Search MIDDLE, Icons RIGHT (last) --}}
 
                             <!-- Left: Logo (English) -->
-                            <div class="main__logo">
+                            <div class="main__logo flex-shrink-0">
                                 <a href="{{ route('front.index') }}">
-                                    <img src="{{ url('storage/images/' . $setting->logo) }}" alt="logo" style="max-height: 48px; width: auto; object-fit: contain;">
+                                    <img src="{{ url('storage/images/' . $setting->logo) }}" alt="logo">
                                 </a>
                             </div>
 
                             <!-- Middle: Search Bar (English) -->
-                            <div class="header__search d-none d-lg-block flex-grow-1 mx-4" style="font-size: 15px;">
+                            <div class="header__search d-none d-lg-block">
                                 <form action="{{ route('front.shop') }}" method="GET" class="position-relative main_search_form">
-                                    <div class="input-group overflow-hidden align-items-center px-3 gap-2" style="border: 2px solid var(--brand-primary); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); height: 50px;">
-                                        <i class="fas fa-search" style="color: var(--brand-primary); font-size: 18px;"></i>
+                                    <div class="input-group overflow-hidden align-items-center gap-2 trendyol-search-box">
+                                        <i class="fas fa-search" style="color: var(--brand-primary); font-size: 15px;"></i>
                                         
                                         <div class="flex-grow-1 position-relative h-100">
                                             <input type="text" name="search" class="form-control border-0 h-100 px-0 input-search shadow-none" autocomplete="off" 
-                                                placeholder="{{ __('I am looking for...') }}" style="font-size: 15px; background: transparent;">
+                                                placeholder="{{ __('I am looking for...') }}">
                                             <div class="search-suggestions-container d-none"></div>
                                         </div>
 
-                                        <i class="fas fa-times-circle text-muted" style="font-size: 16px; cursor: pointer; visibility: hidden;" id="clearSearchEn"></i>
+                                        <i class="fas fa-times-circle text-muted" style="font-size: 14px; cursor: pointer; visibility: hidden;" id="clearSearchEn"></i>
                                     </div>
                                 </form>
                             </div>
 
                             <!-- Right: Account & Cart Icons (English) -->
-                            <div class="header__account">
-                                <ul class="header__account--wrapper d-flex align-items-center list-unstyled mb-0 gap-3">
+                            <div class="header__account flex-shrink-0">
+                                <ul class="header__account--wrapper d-flex align-items-center list-unstyled mb-0 gap-3 gap-lg-4">
 
                                     <li class="header__account--items">
                                         @if(Auth::user())
-                                            <a class="header__account--btn d-flex align-items-center gap-2" style="color: var(--brand-primary);" href="{{ route('user.dashboard') }}">
-                                                <i class="fa-regular fa-user" style="font-size: 20px;"></i>
-                                                <div class="d-none d-xl-block">
-                                                    <span class="d-block small lh-1">{{ __('My Account') }}</span>
-                                                    <b class="small">{{ Auth::user()->first_name }}</b>
+                                            <a class="header__account--btn d-flex align-items-center gap-2" href="{{ route('user.dashboard') }}">
+                                                <i class="fa-regular fa-user" style="font-size: 18px;"></i>
+                                                <div class="d-none d-xl-block lh-sm">
+                                                    <span class="d-block" style="font-size: 11px; color: #777;">{{ __('My Account') }}</span>
+                                                    <b style="font-size: 12px;">{{ Auth::user()->first_name }}</b>
                                                 </div>
                                             </a>
                                         @else
-                                            <a class="header__account--btn d-flex align-items-center gap-2" style="color: var(--brand-primary);" href="{{ route('user.login') }}">
-                                                <i class="fa-regular fa-user" style="font-size: 20px;"></i>
-                                                <div class="d-none d-xl-block">
-                                                    <span class="d-block small lh-1">{{ __('Login') }}</span>
-                                                    <b class="small">{{ __('Register') }}</b>
+                                            <a class="header__account--btn d-flex align-items-center gap-2" href="{{ route('user.login') }}">
+                                                <i class="fa-regular fa-user" style="font-size: 18px;"></i>
+                                                <div class="d-none d-xl-block lh-sm">
+                                                    <span class="d-block" style="font-size: 11px; color: #777;">{{ __('Login') }}</span>
+                                                    <b style="font-size: 12px;">{{ __('Register') }}</b>
                                                 </div>
                                             </a>
                                         @endif
                                     </li>
                                     <li class="header__account--items position-relative">
-                                        <a class="header__account--btn" style="color: var(--brand-primary);" href="{{ route('front.cart') }}">
-                                            <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
-                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white cart_count" style="font-size: 10px; min-width: 18px; padding: 4px; background: var(--brand-primary);">{{ Session::has('cart') ? count(Session::get('cart')) : '0' }}</span>
+                                        <a class="header__account--btn" href="{{ route('front.cart') }}">
+                                            <i class="fa-solid fa-cart-shopping" style="font-size: 18px;"></i>
+                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white cart_count" style="font-size: 10px; min-width: 17px; padding: 3px 4px; background: var(--brand-primary);">{{ Session::has('cart') ? count(Session::get('cart')) : '0' }}</span>
                                         </a>
                                     </li>
                                     <li class="header__account--items position-relative">
-                                        <a class="header__account--btn" style="color: var(--brand-primary);" href="{{ route('user.wishlist.index') }}">
-                                            <i class="fa-regular fa-heart" style="font-size: 20px;"></i>
-                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white wishlist_count" style="font-size: 10px; min-width: 18px; padding: 4px; background: var(--brand-primary);">{{ (Auth::check() && method_exists(Auth::user(), 'wishlistCount')) ? Auth::user()->wishlistCount() : '0' }}</span>
+                                        <a class="header__account--btn" href="{{ route('user.wishlist.index') }}">
+                                            <i class="fa-regular fa-heart" style="font-size: 18px;"></i>
+                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white wishlist_count" style="font-size: 10px; min-width: 17px; padding: 3px 4px; background: var(--brand-primary);">{{ (Auth::check() && method_exists(Auth::user(), 'wishlistCount')) ? Auth::user()->wishlistCount() : '0' }}</span>
                                         </a>
                                     </li>
                                     <li class="header__account--items position-relative">
-                                        <a class="header__account--btn" style="color: var(--brand-primary);" href="{{ route('fornt.compare.index') }}">
-                                            <i class="fa-solid fa-rotate" style="font-size: 20px;"></i>
-                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white compare_count" id="compare_count" style="font-size: 10px; min-width: 18px; padding: 4px; background: var(--brand-primary);">{{ Session::has('compare') ? count(Session::get('compare')) : '0' }}</span>
+                                        <a class="header__account--btn" href="{{ route('fornt.compare.index') }}">
+                                            <i class="fa-solid fa-rotate" style="font-size: 18px;"></i>
+                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle text-white compare_count" id="compare_count" style="font-size: 10px; min-width: 17px; padding: 3px 4px; background: var(--brand-primary);">{{ Session::has('compare') ? count(Session::get('compare')) : '0' }}</span>
                                         </a>
                                     </li>
                                     <li class="header__account--items d-lg-none ms-1">
                                         <button class="btn p-0 border-0 shadow-none" style="color: var(--brand-primary);" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenuOffcanvas">
-                                            <i class="fa-solid fa-bars" style="font-size: 24px;"></i>
+                                            <i class="fa-solid fa-bars" style="font-size: 22px;"></i>
                                         </button>
                                     </li>
                                 </ul>
@@ -1468,26 +1520,24 @@
             </div>
 
             <!-- Bottom Navigation: Categories, Nav, Switchers -->
-            <div class="header__bottom py-2 d-none d-lg-block" style="background: rgba(0,0,0,0.05);">
-                <div class="container-fluid px-lg-5">
-                    <div class="d-flex align-items-center">
+            <div class="header__bottom py-2 d-none d-lg-block" style="background: var(--brand-primary);">
+                <div class="container">
+                    <div class="d-flex align-items-center justify-content-between">
                         
-                     
-                        <!-- Middle area: Main Navigation (Centered) -->
-                        <nav class="header__menu d-flex justify-content-center" style=" padding-left: 1rem; ! important" >
-                            <ul class="header__menu--wrapper d-flex list-unstyled mb-0 " style="gap: 2.5rem; flex-direction: row; padding-left: 54px;     padding-right: 30px;">
-                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" href="{{ route('front.index') }}">{{ __('Home') }}</a></li>
-                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" href="{{ route('front.shop') }}">{{ __('Shop') }}</a></li>
-                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" href="{{ route('front.campaign') }}">{{ __('Mega Sale') }}</a></li>
-                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" href="{{ route('front.request_part') }}">{{ __('Request Part') }}</a></li>
-                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" href="{{ route('front.about') }}">{{ __('About Us') }}</a></li>
-                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" href="{{ route('front.contact') }}">{{ __('Contact') }}</a></li>
+                        <!-- Main Navigation -->
+                        <nav class="header__menu">
+                            <ul class="header__menu--wrapper d-flex list-unstyled mb-0 gap-4" style="flex-direction: row;">
+                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" style="font-size: 12.5px; letter-spacing: 0.3px;" href="{{ route('front.index') }}">{{ __('Home') }}</a></li>
+                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" style="font-size: 12.5px; letter-spacing: 0.3px;" href="{{ route('front.shop') }}">{{ __('Shop') }}</a></li>
+                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" style="font-size: 12.5px; letter-spacing: 0.3px;" href="{{ route('front.campaign') }}">{{ __('Mega Sale') }}</a></li>
+                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" style="font-size: 12.5px; letter-spacing: 0.3px;" href="{{ route('front.request_part') }}">{{ __('Request Part') }}</a></li>
+                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" style="font-size: 12.5px; letter-spacing: 0.3px;" href="{{ route('front.about') }}">{{ __('About Us') }}</a></li>
+                                <li><a class="text-light text-decoration-none small font-weight-bold text-uppercase" style="font-size: 12.5px; letter-spacing: 0.3px;" href="{{ route('front.contact') }}">{{ __('Contact') }}</a></li>
                             </ul>
                         </nav>
 
-                        <!-- Right area: Spacer (To keep menu centered) -->
-                        <div style="flex: 1;"></div>   <!-- Left area: Language & Currency Switchers (Align under logo) -->
-                        <div class="header__switchers d-flex align-items-center gap-3" style="padding-right: 7rem; padding-left: 7rem;">
+                        <!-- Language & Currency Switchers -->
+                        <div class="header__switchers d-flex align-items-center gap-3">
                             <!-- Language Dropdown (custom toggle - no Bootstrap JS dependency) -->
                             <div class="ms-custom-dropdown" id="langDropdownWrapper">
                                 <button type="button" class="ms-dropdown-trigger text-light d-flex align-items-center gap-1 small font-weight-bold" id="langDropdownTrigger">
@@ -1544,7 +1594,7 @@
 
 
     <!-- Page Content-->
-    <main class="main-content-wrapper"style="margin-top: 100px;">
+    <main class="main-content-wrapper">
         @yield('content')
     </main>
 

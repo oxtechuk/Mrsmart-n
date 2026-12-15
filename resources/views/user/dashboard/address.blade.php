@@ -92,7 +92,15 @@
                                     <label for="billing-country" class="form-label font-weight-bold text-muted small text-uppercase">{{__('Country')}}</label>
                                     <select class="form-control form-control-lg rounded-pill shadow-sm border-light" name="bill_country" id="billing-country">
                                         <option selected disabled>{{__('Choose Country')}}</option>
-                                        @foreach (DB::table('countries')->get() as $country)
+                                        @php
+                                            $countriesList = \Illuminate\Support\Facades\Schema::hasTable('countries')
+                                                ? DB::table('countries')->get()
+                                                : collect([(object)['name' => 'United Arab Emirates']]);
+                                            if ($countriesList->isEmpty()) {
+                                                $countriesList = collect([(object)['name' => 'United Arab Emirates']]);
+                                            }
+                                        @endphp
+                                        @foreach ($countriesList as $country)
                                             <option value="{{$country->name}}" {{$user->bill_country == $country->name ? 'selected' :''}} >{{$country->name}}</option>
                                         @endforeach
                                     </select>
@@ -186,12 +194,15 @@
                                 </div>
                             @endif
 
-                            <div class="{{DB::table('states')->count() > 0  ? 'col-md-12' : 'col-md-6'}} ">
+                            @php
+                                $hasStates = \Illuminate\Support\Facades\Schema::hasTable('states') && DB::table('states')->count() > 0;
+                            @endphp
+                            <div class="{{ $hasStates ? 'col-md-12' : 'col-md-6'}} ">
                                 <div class="form-group mb-0">
                                     <label for="shipping-country" class="form-label font-weight-bold text-muted small text-uppercase">{{__('Country')}}</label>
                                     <select class="form-control form-control-lg rounded-pill shadow-sm border-light" name="ship_country" id="shipping-country">
                                         <option selected disabled>{{__('Choose Country')}}</option>
-                                        @foreach (DB::table('countries')->get() as $country)
+                                        @foreach ($countriesList as $country)
                                             <option value="{{$country->name}}" {{$user->ship_country == $country->name ? 'selected' :''}} >{{$country->name}}</option>
                                         @endforeach
                                     </select>

@@ -14,7 +14,8 @@ function add_to_cart(item_id) {
     }
 
     // Self-contained AJAX call to avoid scope issues
-    let addToCartUrl = mainurl + `/product/add/cart?item_id=${item_id}&options_ids=&attribute_ids=&quantity=1&type=1&item_key=0&add_type=0`;
+    let baseUrl = String(mainurl).replace(/\/+$/, '');
+    let addToCartUrl = baseUrl + `/product/add/cart?item_id=${item_id}&options_ids=&attribute_ids=&quantity=1&type=1&item_key=0&add_type=0`;
 
     $.ajax({
         method: "GET",
@@ -47,14 +48,20 @@ function add_to_cart(item_id) {
                 }
             }
         },
-        error: function () {
-            alert('Something went wrong');
+        error: function (xhr) {
+            let errMsg = (xhr && xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Something went wrong';
+            if (typeof $.notify === 'function') {
+                $.notify({ message: errMsg }, { type: "danger" });
+            } else {
+                alert(errMsg);
+            }
         }
     });
 }
 
 function add_to_compare(item_id) {
-    let compare_url = mainurl + '/compare/product/' + item_id;
+    let baseUrl = String(mainurl).replace(/\/+$/, '');
+    let compare_url = baseUrl + '/compare/product/' + item_id;
     $.ajax({
         type: "GET",
         url: compare_url,

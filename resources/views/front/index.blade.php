@@ -52,22 +52,26 @@
     </section>
 
     <style>
+        .hero__slider--section {
+            background: #f8f9fa;
+        }
         .hero-slider-img {
             width: 100%;
             height: auto;
-            max-height: 75vh;
-            object-fit: cover;
+            max-height: 520px;
+            object-fit: contain;
             object-position: center;
             display: block;
+            margin: 0 auto;
         }
         @media (max-width: 991px) {
             .hero-slider-img {
-                max-height: 55vh;
+                max-height: 380px;
             }
         }
         @media (max-width: 575px) {
             .hero-slider-img {
-                max-height: 45vh;
+                max-height: 240px;
             }
         }
 
@@ -496,43 +500,6 @@ p.text-white.h5.font-weight-light {
             </div>
         </div>
     </section>
-
-    <!-- Promo Banners -->
-    <div class="promo-section py-5 section--bg bg-white reveal" data-anim="animate__zoomIn" >
-        <div class="container">
-            <div class="row">
-                @php $promo_banners = ['1', '2', '3', '4', '5', '6', '7']; @endphp
-                @foreach($promo_banners as $num)
-                    @if(isset($banner_first['img' . $num]) && $banner_first['img' . $num])
-                        <div class="{{ ($loop->last && $loop->count % 2 != 0) ? 'col-12' : 'col-md-6' }} mb-4 reveal" data-anim="{{ $loop->first ? 'animate__fadeInLeft' : 'animate__fadeInRight' }}">
-                            <div class="promo-card position-relative overflow-hidden rounded-3 shadow-sm text-white"
-                                style="background: #ffffff;">
-                                <img src="{{ url('storage/images/' . $banner_first['img' . $num]) }}" alt="Promo"
-                                    class="w-100 ">
-                                <div class="position-absolute top-50  translate-middle-y ps-5 p-4 text-start">
-                                    <h5 class="font-weight-black text-uppercase d-block mb-0" 
-                                        style="font-size: 50px; line-height: 1.1; letter-spacing: -1px; color: #fff; padding-left: 3rem !important;">
-                                        {{ $banner_first['subtitle' . $num] ?? '' }}
-                                    </h5>
-                                    <h2 class="font-weight-black text-uppercase d-block mb-4" 
-                                        style="font-size: 35px; line-height: 1.1; color: #fff; font-weight: 400 !importantpadding-left: 3rem !important;;">
-                                        {{ $banner_first['title' . $num] ?? '' }}
-                                    </h2>
-                                    @if(isset($banner_first['firsturl' . $num]) && $banner_first['firsturl' . $num])
-                                        <a href="{{ $banner_first['firsturl' . $num] }}"
-                                            class="btn btn-outline-light rounded-pill px-4 py-2" 
-                                            style="font-size: 16px; border-width: 2px; font-weight: 600;border-radius: 5px !important;  ">
-                                            {{ __('Shop Now') }}
-                                        </a>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-        </div>
-    </div>
 
     @if(isset($campaign_banner['img1']))
         <!-- Interactive Campaign Section -->

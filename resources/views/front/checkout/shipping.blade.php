@@ -175,7 +175,15 @@
                                     <select class="form-control form-control-lg" name="ship_country" id="billing-country"
                                             style="border-radius: 12px; border: 2px solid #e9ecef;">
                                         <option selected disabled>{{ __('Choose Country') }}</option>
-                                        @foreach (DB::table('countries')->where('name', 'United Arab Emirates')->get() as $country)
+                                        @php
+                                            $countries = \Illuminate\Support\Facades\Schema::hasTable('countries')
+                                                ? DB::table('countries')->where('name', 'United Arab Emirates')->get()
+                                                : collect([(object)['name' => 'United Arab Emirates']]);
+                                            if ($countries->isEmpty()) {
+                                                $countries = collect([(object)['name' => 'United Arab Emirates']]);
+                                            }
+                                        @endphp
+                                        @foreach ($countries as $country)
                                             <option value="{{ $country->name }}"
                                                     selected>
                                                 {{ $country->name }}
