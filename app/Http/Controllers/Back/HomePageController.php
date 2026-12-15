@@ -500,4 +500,88 @@ class HomePageController extends Controller
         $data->update();
         return redirect()->back()->withSuccess(__('Popup Updated Successfully'));
     }
+
+    /**
+     * Delete an image from any homepage customization section or breadcrumb setting.
+     */
+    public function delete_section_image($section, $key, $lang = 'en')
+    {
+        $isAr = ($lang === 'ar');
+
+        if ($section === 'breadcrumb') {
+            $allowedFields = [
+                'breadcrumb_image_home',
+                'breadcrumb_image_catalog',
+                'breadcrumb_image_brand',
+                'breadcrumb_image_contact',
+                'breadcrumb_image_campaign',
+                'breadcrumb_image_request_part',
+            ];
+            if (!in_array($key, $allowedFields, true)) {
+                return redirect()->back()->withErrors(__('Invalid image field'));
+            }
+            $setting = \App\Models\Setting::first();
+            if ($setting && !empty($setting->$key)) {
+                $oldFile = public_path('storage/images/' . $setting->$key);
+                if (file_exists($oldFile)) {
+                    @unlink($oldFile);
+                }
+                $setting->$key = null;
+                $setting->save();
+            }
+            return redirect()->back()->withSuccess(__('Image Deleted Successfully'));
+        }
+
+        $data = HomeCutomize::first();
+        if (!$data) {
+            return redirect()->back();
+        }
+
+        if ($section === 'custom_section') {
+            // key format: "{index}_{field}" e.g. "0_banner" or "0_banner_ar"
+            if (!preg_match('/^(\d+)_(banner|banner_ar)$/', $key, $matches)) {
+                return redirect()->back()->withErrors(__('Invalid image field'));
+            }
+            $idx = (int)$matches[1];
+            $field = $matches[2];
+            $sections = json_decode($data->custom_sections, true) ?? [];
+            if (isset($sections[$idx][$field]) && !empty($sections[$idx][$field])) {
+                $oldFile = public_path('storage/images/' . $sections[$idx][$field]);
+                if (file_exists($oldFile)) {
+                    @unlink($oldFile);
+                }
+                $sections[$idx][$field] = null;
+                $data->custom_sections = json_encode($sections, true);
+                $data->save();
+            }
+            return redirect()->back()->withSuccess(__('Image Deleted Successfully'));
+        }
+
+        $columnMap = [
+            'hero' => $isAr ? 'hero_banner_ar' : 'hero_banner',
+            'first_banner' => $isAr ? 'banner_first_ar' : 'banner_first',
+            'campaign' => $isAr ? 'campaign_banner_ar' : 'campaign_banner',
+            'search' => $isAr ? 'search_banner_ar' : 'search_banner',
+            'popup' => $isAr ? 'popup_ar' : 'popup',
+        ];
+
+        if (!isset($columnMap[$section])) {
+            return redirect()->back()->withErrors(__('Invalid section'));
+        }
+
+        $column = $columnMap[$section];
+        $payload = json_decode($data->$column, true) ?? [];
+
+        if (!empty($payload[$key])) {
+            $oldFile = public_path('storage/images/' . $payload[$key]);
+            if (file_exists($oldFile)) {
+                @unlink($oldFile);
+            }
+            unset($payload[$key]);
+            $data->$column = json_encode($payload, true);
+            $data->save();
+        }
+
+        return redirect()->back()->withSuccess(__('Image Deleted Successfully'));
+    }
 }

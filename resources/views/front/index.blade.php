@@ -17,25 +17,27 @@
         $all_products = App\Models\Item::with('category')->whereStatus(1)->orderby('id', 'desc')->take(8)->get();
     @endphp
 
+    @php
+        $active_hero_sliders = array_values(array_filter(['img1', 'img2', 'img3', 'img4'], function ($k) use ($hero_banner) {
+            return !empty($hero_banner[$k]);
+        }));
+    @endphp
+    @if(count($active_hero_sliders) > 0)
     <!-- Start hero slider section -->
     <section class="hero__slider--section">
         <div class="slider__thumbnail--style5 position-relative overflow-hidden">
             <!-- Background Slider Layer -->
             <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
                 <div class="carousel-inner">
-                    @php $sliders = ['img1', 'img2', 'img3', 'img4']; @endphp
-                    @foreach($sliders as $key => $imgKey)
-                        @if(isset($hero_banner[$imgKey]) && $hero_banner[$imgKey])
-                            <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
-                                <img class="slider__thumbnail--img__style5 w-100 hero-slider-img"
-                                    src="{{ url('storage/images/' . $hero_banner[$imgKey]) }}" alt="slider-img">
-
-                               
-                            </div>
-                        @endif
+                    @foreach($active_hero_sliders as $key => $imgKey)
+                        <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
+                            <img class="slider__thumbnail--img__style5 w-100 hero-slider-img"
+                                src="{{ url('storage/images/' . $hero_banner[$imgKey]) }}" alt="slider-img">
+                        </div>
                     @endforeach
                 </div>
 
+                @if(count($active_hero_sliders) > 1)
                 <!-- Slider Navigation Buttons -->
                 <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -45,11 +47,11 @@
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Next</span>
                 </button>
+                @endif
             </div>
-
-
-
+        </div>
     </section>
+    @endif
 
     <style>
         .hero__slider--section {
@@ -501,7 +503,7 @@ p.text-white.h5.font-weight-light {
         </div>
     </section>
 
-    @if(isset($campaign_banner['img1']))
+    @if(!empty($campaign_banner['img1']))
         <!-- Interactive Campaign Section -->
         <section class="campaign-interactive-section section--padding bg-white reveal"
             style="border-top: 1px solid #eee; border-bottom: 1px solid #eee;" data-anim="animate__fadeInUp">
@@ -710,17 +712,17 @@ p.text-white.h5.font-weight-light {
                 @if($h_category && $category_products->count() > 0)
                     <section class="product__section section--padding bg-white pt-0 pb-5 reveal" data-anim="animate__fadeIn{{ $loop->index % 2 == 0 ? 'Right' : 'Left' }}">
                         <!-- Full Width Banner (Optional) -->
-                        @if(isset($section['banner']) && $section['banner'])
+                        @php
+                            $current_banner = (app()->getLocale() == 'ar' && !empty($section['banner_ar']))
+                                ? $section['banner_ar']
+                                : ($section['banner'] ?? null);
+                        @endphp
+                        @if(!empty($current_banner))
                             <div class="container-fluid px-0 mb-5">
                                 <div class="row g-0">
                                     <div class="col-12">
                                         <div class="promo-card position-relative overflow-hidden" >
-                                            @php
-                                                $current_banner = (app()->getLocale() == 'ar' && isset($section['banner_ar']) && $section['banner_ar']) 
-                                                    ? $section['banner_ar'] 
-                                                    : ($section['banner'] ?? null);
-                                            @endphp
-                                            <img src="{{ $current_banner ? url('storage/images/' . $current_banner) : url('storage/images/placeholder.png') }}"
+                                            <img src="{{ url('storage/images/' . $current_banner) }}"
                                                 alt="{{ $section_title ?? $h_category->name }}" class="w-100 "
                                                 loading="lazy">
                                             
@@ -929,10 +931,11 @@ p.text-white.h5.font-weight-light {
     <section class="product__section section--padding pt-0 pb-5 bg-white">
         <div class="container">
             <div class="row align-items-center g-0 overflow-hidden rounded shadow-sm bg-white">
+                @if(!empty($search_banner['img1']))
                 <!-- Banner Column -->
                 <div class="col-lg-6 h-100 p-0 {{ app()->getLocale() == 'ar' ? 'order-lg-2' : '' }}">
                     <div class="bottom-banner h-100 position-relative" style="min-height: 400px;">
-                        <img src="{{ isset($search_banner['img1']) ? url('storage/images/' . $search_banner['img1']) : url('storage/images/placeholder.png') }}"
+                        <img src="{{ url('storage/images/' . $search_banner['img1']) }}"
                             alt="Search Parts" class="w-100 h-100" style="object-fit: cover;">
                         <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 reveal" style="transition: var(--transition);" data-anim="animate__zoomIn"></div>
                         <div class="position-absolute top-50 start-50 translate-middle text-center w-100 px-4">
@@ -944,9 +947,10 @@ p.text-white.h5.font-weight-light {
                         </div>
                     </div>
                 </div>
+                @endif
 
                 <!-- Search Column -->
-                <div class="col-lg-6 p-5 {{ app()->getLocale() == 'ar' ? 'order-lg-1' : '' }}">
+                <div class="{{ !empty($search_banner['img1']) ? 'col-lg-6' : 'col-lg-12' }} p-5 {{ app()->getLocale() == 'ar' ? 'order-lg-1' : '' }}">
                     <div class="section__heading mb-4 text-center {{ app()->getLocale() == 'ar' ? 'text-lg-end' : 'text-lg-start' }}">
                         <h2 class="section__heading--maintitle text-uppercase mb-2">{{ __('Search by') }}
                             <span>{{ __('Category') }}</span>

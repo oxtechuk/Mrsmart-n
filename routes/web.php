@@ -369,6 +369,7 @@ Route::group(['middleware' => ['adminlocalize', 'demo']], function () {
             Route::post('home-page/breadcrumb-image/update', 'Back\HomePageController@breadcrumb_image_update')->name('back.breadcrumb.image.update');
             Route::post('home-page/top-header/update', 'Back\HomePageController@top_header_update')->name('back.top_header.update');
             Route::get('home-page/top-header/banner-delete/{index}/{lang}', 'Back\HomePageController@top_header_banner_delete')->name('back.top_header.banner.delete');
+            Route::get('home-page/image-delete/{section}/{key}/{lang?}', 'Back\HomePageController@delete_section_image')->name('back.homePage.image.delete');
             Route::post('home-page/popup/update', 'Back\HomePageController@popup_update')->name('back.popup.update');
 
 

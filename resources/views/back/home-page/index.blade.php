@@ -72,9 +72,14 @@
                                         <div class="form-group">
                                             <label for="name">{{ __('Image 1') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($hero_banner['img1']) ? asset('storage/images/' . $hero_banner['img1']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($hero_banner['img1']) ? asset('storage/images/' . $hero_banner['img1']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($hero_banner['img1']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['hero', 'img1', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -112,9 +117,14 @@
                                         <div class="form-group">
                                             <label for="name">{{ __('Image 2') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($hero_banner['img2']) ? asset('storage/images/' . $hero_banner['img2']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($hero_banner['img2']) ? asset('storage/images/' . $hero_banner['img2']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($hero_banner['img2']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['hero', 'img2', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -152,9 +162,14 @@
                                         <div class="form-group">
                                             <label for="name">{{ __('Image 3') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($hero_banner['img3']) ? asset('storage/images/' . $hero_banner['img3']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($hero_banner['img3']) ? asset('storage/images/' . $hero_banner['img3']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($hero_banner['img3']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['hero', 'img3', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -192,9 +207,14 @@
                                         <div class="form-group">
                                             <label for="name_ar">{{ __('Image 1') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($hero_banner_ar['img1']) ? asset('storage/images/' . $hero_banner_ar['img1']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($hero_banner_ar['img1']) ? asset('storage/images/' . $hero_banner_ar['img1']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($hero_banner_ar['img1']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['hero', 'img1', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -232,9 +252,14 @@
                                         <div class="form-group">
                                             <label for="name_ar2">{{ __('Image 2') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($hero_banner_ar['img2']) ? asset('storage/images/' . $hero_banner_ar['img2']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($hero_banner_ar['img2']) ? asset('storage/images/' . $hero_banner_ar['img2']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($hero_banner_ar['img2']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['hero', 'img2', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -272,9 +297,14 @@
                                         <div class="form-group">
                                             <label for="name_ar3">{{ __('Image 3') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($hero_banner_ar['img3']) ? asset('storage/images/' . $hero_banner_ar['img3']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($hero_banner_ar['img3']) ? asset('storage/images/' . $hero_banner_ar['img3']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($hero_banner_ar['img3']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['hero', 'img3', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -332,9 +362,14 @@
                                         <div class="form-group">
                                             <label for="name">{{ __('Image 1') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{ isset($first_banner['img1']) ? asset('storage/images/' . $first_banner['img1']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{ isset($first_banner['img1']) ? asset('storage/images/' . $first_banner['img1']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($first_banner['img1']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['first_banner', 'img1', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -373,9 +408,14 @@
                                         <div class="form-group">
                                             <label for="name">{{ __('Image 2') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{ isset($first_banner['img2']) ? asset('storage/images/' . $first_banner['img2']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{ isset($first_banner['img2']) ? asset('storage/images/' . $first_banner['img2']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($first_banner['img2']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['first_banner', 'img2', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -414,9 +454,14 @@
                                         <div class="form-group">
                                             <label for="name">{{ __('Image 3') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{ isset($first_banner['img3']) ? asset('storage/images/' . $first_banner['img3']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{ isset($first_banner['img3']) ? asset('storage/images/' . $first_banner['img3']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($first_banner['img3']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['first_banner', 'img3', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -455,9 +500,14 @@
                                         <div class="form-group">
                                             <label for="name_ar">{{ __('Image 1') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{ isset($first_banner_ar['img1']) ? asset('storage/images/' . $first_banner_ar['img1']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{ isset($first_banner_ar['img1']) ? asset('storage/images/' . $first_banner_ar['img1']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($first_banner_ar['img1']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['first_banner', 'img1', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -496,9 +546,14 @@
                                         <div class="form-group">
                                             <label for="name2_ar">{{ __('Image 2') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{ isset($first_banner_ar['img2']) ? asset('storage/images/' . $first_banner_ar['img2']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{ isset($first_banner_ar['img2']) ? asset('storage/images/' . $first_banner_ar['img2']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($first_banner_ar['img2']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['first_banner', 'img2', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -537,9 +592,14 @@
                                         <div class="form-group">
                                             <label for="name3_ar">{{ __('Image 3') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{ isset($first_banner_ar['img3']) ? asset('storage/images/' . $first_banner_ar['img3']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{ isset($first_banner_ar['img3']) ? asset('storage/images/' . $first_banner_ar['img3']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($first_banner_ar['img3']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['first_banner', 'img3', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1600 * 596.') }}</span>
                                         </div>
@@ -777,9 +837,14 @@
                                         <div class="form-group">
                                             <label for="name">{{ __('Image') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{ isset($campaign_banner['img1']) ? asset('storage/images/' . $campaign_banner['img1']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{ isset($campaign_banner['img1']) ? asset('storage/images/' . $campaign_banner['img1']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($campaign_banner['img1']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['campaign', 'img1', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1920 x 530.') }}</span>
                                         </div>
@@ -796,9 +861,14 @@
                                         <div class="form-group">
                                             <label for="name_ar">{{ __('Image (Arabic)') }} *</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{ isset($campaign_banner_ar['img1']) ? asset('storage/images/' . $campaign_banner_ar['img1']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{ isset($campaign_banner_ar['img1']) ? asset('storage/images/' . $campaign_banner_ar['img1']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($campaign_banner_ar['img1']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['campaign', 'img1', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1920 x 530.') }}</span>
                                         </div>
@@ -907,9 +977,14 @@
                                                         <label for="banner{{$i}}">{{ __('Banner Image') }}</label>
                                                         <br>
                                                         @php $current_banner = isset($custom_sections[$i - 1]['banner']) ? $custom_sections[$i - 1]['banner'] : null; @endphp
-                                                        <img class="admin-img mb-2"
-                                                            src="{{ $current_banner ? asset('storage/images/' . $current_banner) : asset('storage/images/placeholder.png') }}"
-                                                            alt="No Image Found">
+                                                        <div class="position-relative d-inline-block">
+                                                            <img class="admin-img mb-2"
+                                                                src="{{ $current_banner ? asset('storage/images/' . $current_banner) : asset('storage/images/placeholder.png') }}"
+                                                                alt="No Image Found">
+                                                            @if(!empty($current_banner))
+                                                                <a href="{{ route('back.homePage.image.delete', ['custom_section', ($i - 1) . '_banner', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                            @endif
+                                                        </div>
                                                         <br>
                                                         <span class="mt-1">{{ __('Image Size Should Be 1920 x 530.') }}</span>
                                                         <br>
@@ -959,9 +1034,14 @@
                                                         <label for="banner_ar{{$i}}">{{ __('Banner Image (Arabic)') }}</label>
                                                         <br>
                                                         @php $current_banner_ar = isset($custom_sections[$i - 1]['banner_ar']) ? $custom_sections[$i - 1]['banner_ar'] : (isset($custom_sections[$i - 1]['banner']) ? $custom_sections[$i - 1]['banner'] : null); @endphp
-                                                        <img class="admin-img mb-2"
-                                                            src="{{ $current_banner_ar ? asset('storage/images/' . $current_banner_ar) : asset('storage/images/placeholder.png') }}"
-                                                            alt="No Image Found">
+                                                        <div class="position-relative d-inline-block">
+                                                            <img class="admin-img mb-2"
+                                                                src="{{ $current_banner_ar ? asset('storage/images/' . $current_banner_ar) : asset('storage/images/placeholder.png') }}"
+                                                                alt="No Image Found">
+                                                            @if(!empty($custom_sections[$i - 1]['banner_ar']))
+                                                                <a href="{{ route('back.homePage.image.delete', ['custom_section', ($i - 1) . '_banner_ar', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                            @endif
+                                                        </div>
                                                         <br>
                                                         <span class="mt-1">{{ __('Image Size Should Be 1920 x 530.') }}</span>
                                                         <br>
@@ -996,9 +1076,14 @@
                                     <div class="form-group">
                                         <label for="breadcrumb_image_home">{{ __('Home Page Image') }}</label>
                                         <br>
-                                        <img class="admin-img"
-                                            src="{{ $setting->breadcrumb_image_home ? asset('storage/images/' . $setting->breadcrumb_image_home) : asset('storage/images/placeholder.png') }}"
-                                            alt="Home Breadcrumb">
+                                        <div class="position-relative d-inline-block">
+                                            <img class="admin-img"
+                                                src="{{ $setting->breadcrumb_image_home ? asset('storage/images/' . $setting->breadcrumb_image_home) : asset('storage/images/placeholder.png') }}"
+                                                alt="Home Breadcrumb">
+                                            @if(!empty($setting->breadcrumb_image_home))
+                                                <a href="{{ route('back.homePage.image.delete', ['breadcrumb', 'breadcrumb_image_home']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                            @endif
+                                        </div>
                                         <br>
                                         <span class="mt-1">{{ __('Image Size Should Be 1920 x 400.') }}</span>
                                     </div>
@@ -1013,9 +1098,14 @@
                                     <div class="form-group">
                                         <label for="breadcrumb_image_catalog">{{ __('Catalog Page Image') }}</label>
                                         <br>
-                                        <img class="admin-img"
-                                            src="{{ $setting->breadcrumb_image_catalog ? asset('storage/images/' . $setting->breadcrumb_image_catalog) : asset('storage/images/placeholder.png') }}"
-                                            alt="Catalog Breadcrumb">
+                                        <div class="position-relative d-inline-block">
+                                            <img class="admin-img"
+                                                src="{{ $setting->breadcrumb_image_catalog ? asset('storage/images/' . $setting->breadcrumb_image_catalog) : asset('storage/images/placeholder.png') }}"
+                                                alt="Catalog Breadcrumb">
+                                            @if(!empty($setting->breadcrumb_image_catalog))
+                                                <a href="{{ route('back.homePage.image.delete', ['breadcrumb', 'breadcrumb_image_catalog']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                            @endif
+                                        </div>
                                         <br>
                                         <span class="mt-1">{{ __('Image Size Should Be 1920 x 400.') }}</span>
                                     </div>
@@ -1030,9 +1120,14 @@
                                     <div class="form-group">
                                         <label for="breadcrumb_image_brand">{{ __('Brand Page Image') }}</label>
                                         <br>
-                                        <img class="admin-img"
-                                            src="{{ $setting->breadcrumb_image_brand ? asset('storage/images/' . $setting->breadcrumb_image_brand) : asset('storage/images/placeholder.png') }}"
-                                            alt="Brand Breadcrumb">
+                                        <div class="position-relative d-inline-block">
+                                            <img class="admin-img"
+                                                src="{{ $setting->breadcrumb_image_brand ? asset('storage/images/' . $setting->breadcrumb_image_brand) : asset('storage/images/placeholder.png') }}"
+                                                alt="Brand Breadcrumb">
+                                            @if(!empty($setting->breadcrumb_image_brand))
+                                                <a href="{{ route('back.homePage.image.delete', ['breadcrumb', 'breadcrumb_image_brand']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                            @endif
+                                        </div>
                                         <br>
                                         <span class="mt-1">{{ __('Image Size Should Be 1920 x 400.') }}</span>
                                     </div>
@@ -1047,9 +1142,14 @@
                                     <div class="form-group">
                                         <label for="breadcrumb_image_contact">{{ __('Contact Page Image') }}</label>
                                         <br>
-                                        <img class="admin-img"
-                                            src="{{ $setting->breadcrumb_image_contact ? asset('storage/images/' . $setting->breadcrumb_image_contact) : asset('storage/images/placeholder.png') }}"
-                                            alt="Contact Breadcrumb">
+                                        <div class="position-relative d-inline-block">
+                                            <img class="admin-img"
+                                                src="{{ $setting->breadcrumb_image_contact ? asset('storage/images/' . $setting->breadcrumb_image_contact) : asset('storage/images/placeholder.png') }}"
+                                                alt="Contact Breadcrumb">
+                                            @if(!empty($setting->breadcrumb_image_contact))
+                                                <a href="{{ route('back.homePage.image.delete', ['breadcrumb', 'breadcrumb_image_contact']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                            @endif
+                                        </div>
                                         <br>
                                         <span class="mt-1">{{ __('Image Size Should Be 1920 x 400.') }}</span>
                                     </div>
@@ -1064,9 +1164,14 @@
                                     <div class="form-group">
                                         <label for="breadcrumb_image_campaign">{{ __('Campaign Page Image') }}</label>
                                         <br>
-                                        <img class="admin-img"
-                                            src="{{ $setting->breadcrumb_image_campaign ? asset('storage/images/' . $setting->breadcrumb_image_campaign) : asset('storage/images/placeholder.png') }}"
-                                            alt="Campaign Breadcrumb">
+                                        <div class="position-relative d-inline-block">
+                                            <img class="admin-img"
+                                                src="{{ $setting->breadcrumb_image_campaign ? asset('storage/images/' . $setting->breadcrumb_image_campaign) : asset('storage/images/placeholder.png') }}"
+                                                alt="Campaign Breadcrumb">
+                                            @if(!empty($setting->breadcrumb_image_campaign))
+                                                <a href="{{ route('back.homePage.image.delete', ['breadcrumb', 'breadcrumb_image_campaign']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                            @endif
+                                        </div>
                                         <br>
                                         <span class="mt-1">{{ __('Image Size Should Be 1920 x 400.') }}</span>
                                     </div>
@@ -1081,9 +1186,14 @@
                                     <div class="form-group">
                                         <label for="breadcrumb_image_request_part">{{ __('Request Part Page Image') }}</label>
                                         <br>
-                                        <img class="admin-img"
-                                            src="{{ $setting->breadcrumb_image_request_part ? asset('storage/images/' . $setting->breadcrumb_image_request_part) : asset('storage/images/placeholder.png') }}"
-                                            alt="Request Part Breadcrumb">
+                                        <div class="position-relative d-inline-block">
+                                            <img class="admin-img"
+                                                src="{{ $setting->breadcrumb_image_request_part ? asset('storage/images/' . $setting->breadcrumb_image_request_part) : asset('storage/images/placeholder.png') }}"
+                                                alt="Request Part Breadcrumb">
+                                            @if(!empty($setting->breadcrumb_image_request_part))
+                                                <a href="{{ route('back.homePage.image.delete', ['breadcrumb', 'breadcrumb_image_request_part']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                            @endif
+                                        </div>
                                         <br>
                                         <span class="mt-1">{{ __('Image Size Should Be 1920 x 400.') }}</span>
                                     </div>
@@ -1221,9 +1331,14 @@
                                         <div class="form-group">
                                             <label for="popup_image">{{ __('Image') }}</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($popup['image']) ? asset('storage/images/' . $popup['image']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($popup['image']) ? asset('storage/images/' . $popup['image']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($popup['image']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['popup', 'image', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <input type="file" name="image" class="form-control-file mt-2" id="popup_image" accept="image/*">
                                         </div>
@@ -1256,9 +1371,14 @@
                                         <div class="form-group">
                                             <label for="popup_image_ar">{{ __('Image') }}</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($popup_ar['image']) ? asset('storage/images/' . $popup_ar['image']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($popup_ar['image']) ? asset('storage/images/' . $popup_ar['image']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($popup_ar['image']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['popup', 'image', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <input type="file" name="image" class="form-control-file mt-2" id="popup_image_ar" accept="image/*">
                                         </div>
@@ -1303,9 +1423,14 @@
                                         <div class="form-group">
                                             <label for="search_image">{{ __('Image') }}</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($search_banner['img1']) ? asset('storage/images/' . $search_banner['img1']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($search_banner['img1']) ? asset('storage/images/' . $search_banner['img1']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($search_banner['img1']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['search', 'img1', 'en']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1920 x 530.') }}</span>
                                             <br>
@@ -1333,9 +1458,14 @@
                                         <div class="form-group">
                                             <label for="search_image_ar">{{ __('Image') }}</label>
                                             <br>
-                                            <img class="admin-img"
-                                                src="{{isset($search_banner_ar['img1']) ? asset('storage/images/' . $search_banner_ar['img1']) : asset('storage/images/placeholder.png') }}"
-                                                alt="No Image Found">
+                                            <div class="position-relative d-inline-block">
+                                                <img class="admin-img"
+                                                    src="{{isset($search_banner_ar['img1']) ? asset('storage/images/' . $search_banner_ar['img1']) : asset('storage/images/placeholder.png') }}"
+                                                    alt="No Image Found">
+                                                @if(!empty($search_banner_ar['img1']))
+                                                    <a href="{{ route('back.homePage.image.delete', ['search', 'img1', 'ar']) }}" class="btn btn-danger btn-sm p-1 px-2 position-absolute" style="top: 5px; right: 5px;" onclick="return confirm('{{ __('Are you sure you want to delete this image?') }}')"><i class="fas fa-times"></i></a>
+                                                @endif
+                                            </div>
                                             <br>
                                             <span class="mt-1">{{ __('Image Size Should Be 1920 x 530.') }}</span>
                                             <br>
