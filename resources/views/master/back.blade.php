@@ -472,23 +472,41 @@
                         </li>
 
                         <li class="nav-item dropdown hidden-caret">
-                            <a class="dropdown-toggle profile-pic" data-toggle="dropdown"
-                                href="{{ route('back.dashboard') }}" aria-expanded="false">
-                                <div class="avatar-sm float-left mr-2">
                             @php
-                                $userPhoto = Auth::guard('admin')->user()->photo;
+                                $adminUser = Auth::guard('admin')->user();
+                                $userPhoto = $adminUser->photo;
+                                $hasValidPhoto = $userPhoto && file_exists(public_path('storage/images/' . $userPhoto));
+                                $adminInitial = strtoupper(mb_substr($adminUser->name ?? 'A', 0, 1));
                             @endphp
-                            <img src="{{ $userPhoto && file_exists(public_path('storage/images/'.$userPhoto)) ? url('storage/images/' . $userPhoto) : asset('storage/images/placeholder.png') }}"
-                                alt="..." class="avatar-img rounded-circle">
-                        </div>
+                            <a class="dropdown-toggle profile-pic d-flex align-items-center" data-toggle="dropdown"
+                                href="{{ route('back.dashboard') }}" aria-expanded="false">
+                                <div class="avatar-sm mr-2">
+                                    @if($hasValidPhoto)
+                                        <img src="{{ url('storage/images/' . $userPhoto) }}"
+                                            alt="{{ $adminUser->name }}" class="avatar-img rounded-circle" style="object-fit: cover;">
+                                    @else
+                                        <span class="avatar-title rounded-circle font-weight-bold text-white d-flex align-items-center justify-content-center"
+                                              style="width: 36px; height: 36px; background: linear-gradient(135deg, #df501f 0%, #ff7849 100%); font-size: 15px;">
+                                            {{ $adminInitial }}
+                                        </span>
+                                    @endif
+                                </div>
                             </a>
                                 
-                                <ul class="dropdown-menu dropdown-user animated fadeIn">
+                            <ul class="dropdown-menu dropdown-user animated fadeIn">
                                 <li>
                                     <div class="user-box">
-                                        <div class="avatar-lg"><img
-                                                src="{{ Auth::guard('admin')->user()->photo && file_exists(public_path('storage/images/'.Auth::guard('admin')->user()->photo)) ? url('storage/images/' . Auth::guard('admin')->user()->photo) : asset('storage/images/placeholder.png') }}"
-                                                alt="image profile" class="avatar-img rounded"></div>
+                                        <div class="avatar-lg">
+                                            @if($hasValidPhoto)
+                                                <img src="{{ url('storage/images/' . $userPhoto) }}"
+                                                    alt="image profile" class="avatar-img rounded" style="object-fit: cover;">
+                                            @else
+                                                <span class="avatar-title rounded font-weight-bold text-white d-flex align-items-center justify-content-center"
+                                                      style="width: 100%; height: 100%; background: linear-gradient(135deg, #df501f 0%, #ff7849 100%); font-size: 22px;">
+                                                    {{ $adminInitial }}
+                                                </span>
+                                            @endif
+                                        </div>
 
                                         <div class="u-text">
                                             <h4>{{ Auth::guard('admin')->user()->name }}</h4>
@@ -520,6 +538,16 @@
         <div class="sidebar">
 
             <div class="sidebar-background"></div>
+            <div class="sidebar-brand d-flex align-items-center justify-content-between px-4 py-3 border-bottom" style="background: #fff; min-height: 62px;">
+                <a href="{{ route('back.dashboard') }}" class="d-flex align-items-center text-decoration-none">
+                    @if(isset($setting->logo) && file_exists(public_path('storage/images/' . $setting->logo)))
+                        <img src="{{ url('storage/images/' . $setting->logo) }}" alt="Logo" style="max-height: 34px; width: auto; object-fit: contain;">
+                    @else
+                        <span class="font-weight-bold text-dark" style="font-size: 18px;">MrSmart Admin</span>
+                    @endif
+                </a>
+                <span class="badge badge-light text-muted" style="font-size: 10px; font-weight: 700;">ADMIN</span>
+            </div>
             <div class="sidebar-wrapper scrollbar-inner">
                 <div class="sidebar-content">
                     

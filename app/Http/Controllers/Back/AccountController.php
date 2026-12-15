@@ -43,7 +43,7 @@ class AccountController extends Controller
     {
         $days = "";
         $sales = "";
-        for($i = 0; $i < 30; $i++) {
+        for($i = 29; $i >= 0; $i--) {
             $days .= "'".date("d M", strtotime('-'. $i .' days'))."',";
             $sales .=  "'".Order::where('order_status','=','Delivered')->whereDate('created_at', '=', date("Y-m-d", strtotime('-'. $i .' days')))->count()."',";
         }
@@ -53,7 +53,7 @@ class AccountController extends Controller
         $total_incomess = '';
         $income = "";
         $check = 0;
-        for($i = 0; $i < 30; $i++) {
+        for($i = 29; $i >= 0; $i--) {
             $earning_days .= "'".date("d M", strtotime('-'. $i .' days'))."',";
             $incomes = Order::where('order_status','=','Delivered')->whereDate('created_at', '=', date("Y-m-d", strtotime('-'. $i .' days')))->get();
 

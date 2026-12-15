@@ -356,7 +356,8 @@ class PriceHelper
 
     public static function GatewayText($keyword)
     {
-        return PaymentSetting::where('unique_keyword', $keyword)->first()->text;
+        $gateway = PaymentSetting::where('unique_keyword', $keyword)->first();
+        return $gateway ? ($gateway->text ?? '') : '';
     }
 
     public static function DiscountPercentage($item)
