@@ -1725,30 +1725,46 @@
                                 {{ __('About Mr Smart') }}
                             </h3>
                             <div class="footer__widget--inner">
+                                @php
+                                    $default_about_ar = 'في مستر سمارت، نعيد تعريف تجربة القيادة من خلال تقديم إكسسوارات وقطع سيارات مبتكرة تجمع بين الجودة والتكنولوجيا والتصميم العصري. نختار منتجاتنا بعناية لتقديم حلول عملية تعزز راحتك وأمانك وترتقي بأناقة سيارتك.';
+                                    $default_about_en = 'At Mr. SMART, we redefine the driving experience by offering innovative car accessories that combine quality, technology, and modern design. We carefully select our products to deliver practical solutions that enhance your comfort, improve safety, and elevate your car’s style.';
+                                    $footer_about_text = app()->getLocale() == 'ar'
+                                        ? (trim((string) ($setting->meta_description_ar ?? '')) ?: trim((string) ($setting->meta_description ?? '')) ?: $default_about_ar)
+                                        : (trim((string) ($setting->meta_description ?? '')) ?: $default_about_en);
+                                    $social_data = json_decode($setting->social_link ?? '', true);
+                                    $social_links = is_array($social_data['links'] ?? null) ? array_filter($social_data['links']) : [];
+                                    $social_icons = $social_data['icons'] ?? [];
+                                @endphp
                                 <p class="text-white-50 mb-4 small" style="line-height: 1.8;">
-                                    {{ app()->getLocale() == 'ar' ? ($setting->meta_description_ar ?? $setting->meta_description) : $setting->meta_description }}
+                                    {{ $footer_about_text }}
                                 </p>
                                 <div class="footer__social d-flex gap-3">
-                                    @foreach (json_decode($setting->social_link, true)['links'] as $key => $social)
-                                        @if($social)
-                                            <a href="{{ $social }}"
-                                                class="footer__social--link rounded-circle d-flex align-items-center justify-content-center text-white p-0 overflow-hidden"
-                                                style="width: 35px; height: 35px; background: rgb(212 77 22); transition: 0.3s;"
-                                                onmouseover="this.style.background='var(--brand-primary)'"
-                                                onmouseout="this.style.background='rgb(212 77 22)">
-                                                @php
-                                                    $icon = json_decode($setting->social_link, true)['icons'][$key];
-                                                @endphp
-                                                @if(strpos($icon, 'fa-') === false && $icon)
-                                                    <img src="{{ asset('storage/images/'.$icon) }}" 
-                                                        style="width: 20px; height: 20px; object-fit: contain;" 
-                                                        alt="Social Icon">
-                                                @else
-                                                    <i class="{{ $icon }}"></i>
-                                                @endif
-                                            </a>
-                                        @endif
+                                    @foreach ($social_links as $key => $social)
+                                        <a href="{{ $social }}" target="_blank" rel="noopener"
+                                            class="footer__social--link rounded-circle d-flex align-items-center justify-content-center text-white p-0 overflow-hidden"
+                                            style="width: 35px; height: 35px; background: rgb(212 77 22); transition: 0.3s;"
+                                            onmouseover="this.style.background='var(--brand-primary)'"
+                                            onmouseout="this.style.background='rgb(212 77 22)'">
+                                            @php
+                                                $icon = $social_icons[$key] ?? '';
+                                            @endphp
+                                            @if(strpos($icon, 'fa-') === false && $icon)
+                                                <img src="{{ asset('storage/images/'.$icon) }}" 
+                                                    style="width: 20px; height: 20px; object-fit: contain;" 
+                                                    alt="Social Icon">
+                                            @else
+                                                <i class="{{ $icon }}"></i>
+                                            @endif
+                                        </a>
                                     @endforeach
+                                    @if(empty($social_links) && env('WHATSAPP_NUMBER'))
+                                        <a href="https://wa.me/{{ env('WHATSAPP_NUMBER') }}" target="_blank" rel="noopener"
+                                            class="footer__social--link rounded-circle d-flex align-items-center justify-content-center text-white p-0 overflow-hidden"
+                                            style="width: 35px; height: 35px; background: rgb(212 77 22); transition: 0.3s;"
+                                            aria-label="WhatsApp">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </a>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -2810,38 +2826,74 @@ window.addEventListener('scroll', () => {
     <!-- Custom Currency Symbol Replacer -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            const svgUrl = "{{ asset('assets/images/drhm.svg') }}";
-            const svgHTML = '<img src="' + svgUrl + '" style="height:1em; width:auto; display:inline-block; vertical-align:-0.15em; margin: 0 0.1em;" alt="AED" />';
-            
+            const dirhamSvgHTML = '<svg class="dirham-svg-inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="height:1em;width:1em;display:inline-block;vertical-align:-0.14em;margin:0 0.12em;" aria-label="AED" role="img">'
+                + '<path fill-rule="evenodd" clip-rule="evenodd" d="M4.6 3C5.3 3.7 5.7 4.7 5.7 6.2V17.8C5.7 19.3 5.3 20.3 4.6 21H11.5C16.8 21 20.2 17.4 20.2 12C20.2 6.6 16.8 3 11.5 3H4.6ZM8.5 5.2H11.2C14.9 5.2 17.2 7.8 17.2 12C17.2 16.2 14.9 18.8 11.2 18.8H8.5V5.2Z"/>'
+                + '<path d="M2 8.2C2.5 8.8 3.3 9 4.4 9H19.6C21 9 22 9.9 22 11.2C21.5 10.7 20.7 10.9 19.6 10.9H4.4C2.9 10.9 2 10 2 8.2Z"/>'
+                + '<path d="M2 12.8C2.5 13.4 3.3 13.6 4.4 13.6H19.6C21 13.6 22 14.5 22 15.8C21.5 15.3 20.7 15.5 19.6 15.5H4.4C2.9 15.5 2 14.6 2 12.8Z"/>'
+                + '</svg>';
+
+            const currencyRegex = /֏|(?<![A-Za-z])AED(?![A-Za-z])|د\.إ/g;
+            const skippedTags = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'TITLE', 'NOSCRIPT', 'SVG']);
+
+            function shouldSkipElement(el) {
+                if (!el || el.nodeType !== 1) return false;
+                if (skippedTags.has(el.nodeName)) return true;
+                if (el.id === 'currDropdownWrapper') return true;
+                if (el.classList && (el.classList.contains('currency-svg-wrapper') || el.classList.contains('no-currency-svg'))) return true;
+                return false;
+            }
+
             function replaceInNodes(node) {
+                if (!node) return;
                 if (node.nodeType === 3) {
-                    if (node.nodeValue.includes('֏')) {
-                        const span = document.createElement('span');
-                        span.className = 'currency-svg-wrapper';
-                        span.innerHTML = node.nodeValue.replace(/֏/g, svgHTML);
+                    const text = node.nodeValue;
+                    if (!text || !currencyRegex.test(text)) return;
+                    currencyRegex.lastIndex = 0;
+
+                    if (node.parentNode && (shouldSkipElement(node.parentNode) || node.parentNode.closest && node.parentNode.closest('#currDropdownWrapper, .currency-svg-wrapper, .no-currency-svg'))) {
+                        return;
+                    }
+
+                    const span = document.createElement('span');
+                    span.className = 'currency-svg-wrapper';
+                    const parts = text.split(currencyRegex);
+                    for (let i = 0; i < parts.length; i++) {
+                        if (parts[i]) {
+                            span.appendChild(document.createTextNode(parts[i]));
+                        }
+                        if (i < parts.length - 1) {
+                            const temp = document.createElement('span');
+                            temp.innerHTML = dirhamSvgHTML;
+                            span.appendChild(temp.firstChild);
+                        }
+                    }
+                    if (node.parentNode) {
                         node.parentNode.replaceChild(span, node);
                     }
-                } else if (node.nodeType === 1 && node.nodeName !== 'SCRIPT' && node.nodeName !== 'STYLE') {
-                    // Need to slice childNodes because the collection is live and replacing modifies it
+                } else if (node.nodeType === 1 && !shouldSkipElement(node)) {
                     const children = Array.prototype.slice.call(node.childNodes);
                     for (let i = 0; i < children.length; i++) {
                         replaceInNodes(children[i]);
                     }
                 }
             }
-            
+
             // Initial run
             replaceInNodes(document.body);
-            
-            // Re-run for dynamic AJax content
+
+            // Re-run for dynamic AJAX & variation price updates
             const observer = new MutationObserver(function(mutations) {
                 mutations.forEach(function(mutation) {
-                    mutation.addedNodes.forEach(function(node) {
-                        replaceInNodes(node);
-                    });
+                    if (mutation.type === 'characterData') {
+                        replaceInNodes(mutation.target);
+                    } else {
+                        mutation.addedNodes.forEach(function(node) {
+                            replaceInNodes(node);
+                        });
+                    }
                 });
             });
-            observer.observe(document.body, { childList: true, subtree: true });
+            observer.observe(document.body, { childList: true, subtree: true, characterData: true });
         });
     </script>
 </body>
