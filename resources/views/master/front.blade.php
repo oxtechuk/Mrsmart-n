@@ -504,12 +504,23 @@
             height: 16px !important;
             object-fit: cover !important;
             border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 2px;
         }
         
         .lang-flag-trigger {
-            width: 24px !important;
-            height: 16px !important;
+            width: 22px !important;
+            height: 15px !important;
             object-fit: cover !important;
+            border-radius: 2px;
+            box-shadow: 0 0 2px rgba(0,0,0,0.25);
+        }
+
+        .dirham-svg-icon {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
         }
         
         /* Custom Dropdown Switchers */
@@ -1346,7 +1357,7 @@
         <header class="header__section sticky-header shadow-sm" style="background: var(--brand-primary);">
             <!-- Main Header: Logo, Search, Icons -->
             <div class="main__header">
-                <div class="container">
+                <div class="container-fluid px-3 px-lg-4">
                     <div class="main__header--inner d-flex justify-content-between align-items-center gap-3">
 
                         @if(app()->getLocale() == 'ar')
@@ -1521,7 +1532,7 @@
 
             <!-- Bottom Navigation: Categories, Nav, Switchers -->
             <div class="header__bottom py-2 d-none d-lg-block" style="background: var(--brand-primary);">
-                <div class="container">
+                <div class="container-fluid px-3 px-lg-4">
                     <div class="d-flex align-items-center justify-content-between">
                         
                         <!-- Main Navigation -->
@@ -1538,20 +1549,33 @@
 
                         <!-- Language & Currency Switchers -->
                         <div class="header__switchers d-flex align-items-center gap-3">
+                            @php
+                                $header_languages = [
+                                    ['code' => 'ar', 'label' => 'العربية', 'flag' => 'ar.png'],
+                                    ['code' => 'en', 'label' => 'English', 'flag' => 'en.png'],
+                                ];
+                                $is_ar = app()->getLocale() === 'ar';
+                                $is_aed_currency = function ($curr) {
+                                    if (!$curr) return false;
+                                    $name = strtoupper(trim((string) $curr->name));
+                                    $sign = strtoupper(trim((string) $curr->sign));
+                                    return $name === 'AED' || $sign === 'AED' || trim((string) $curr->sign) === '֏' || str_contains((string) $curr->name, 'درهم');
+                                };
+                            @endphp
                             <!-- Language Dropdown (custom toggle - no Bootstrap JS dependency) -->
                             <div class="ms-custom-dropdown" id="langDropdownWrapper">
-                                <button type="button" class="ms-dropdown-trigger text-light d-flex align-items-center gap-1 small font-weight-bold" id="langDropdownTrigger">
-                                    <i class="fa-solid fa-globe ms-1" style="font-size: 14px;"></i>
-                                    <span class="lang-code">{{ app()->getLocale() == 'ar' ? 'العربية' : 'English' }}</span>
+                                <button type="button" class="ms-dropdown-trigger text-light d-flex align-items-center gap-2 small font-weight-bold" id="langDropdownTrigger">
+                                    <img src="{{ asset('assets/flags/' . ($is_ar ? 'ar.png' : 'en.png')) }}" alt="{{ $is_ar ? 'العربية' : 'English' }}" class="lang-flag-trigger">
+                                    <span class="lang-code">{{ $is_ar ? 'العربية' : 'English' }}</span>
                                     <i class="fa-solid fa-caret-down ms-1" style="font-size: 10px;"></i>
                                 </button>
                                 <div class="ms-dropdown-menu shadow-lg" id="langDropdownMenu">
-                                    <div class="ms-dropdown-header">{{ __('تغيير اللغة') }}</div>
-                                    @foreach($languages as $lang)
-                                        <a href="{{ \App\Helpers\SlugHelper::getAlternateUrl($lang->name, $slug_en ?? null, $slug_ar ?? null) }}" class="ms-dropdown-item {{ app()->getLocale() == $lang->name ? 'active' : '' }}">
-                                            <img src="{{ asset('assets/flags/' . ($lang->name === 'ar' ? 'ar.png' : 'en.png')) }}" class="lang-flag">
-                                            <span>{{ $lang->language }}</span>
-                                            @if(app()->getLocale() == $lang->name)
+                                    <div class="ms-dropdown-header">{{ $is_ar ? 'تغيير اللغة' : 'Change Language' }}</div>
+                                    @foreach($header_languages as $hLang)
+                                        <a href="{{ \App\Helpers\SlugHelper::getAlternateUrl($hLang['code'], $slug_en ?? null, $slug_ar ?? null) }}" class="ms-dropdown-item {{ app()->getLocale() == $hLang['code'] ? 'active' : '' }}">
+                                            <img src="{{ asset('assets/flags/' . $hLang['flag']) }}" alt="{{ $hLang['label'] }}" class="lang-flag">
+                                            <span>{{ $hLang['label'] }}</span>
+                                            @if(app()->getLocale() == $hLang['code'])
                                                 <i class="fa-solid fa-check ms-auto" style="color: var(--brand-primary);"></i>
                                             @endif
                                         </a>
@@ -1565,17 +1589,27 @@
                             @endphp
                             <div class="ms-custom-dropdown" id="currDropdownWrapper">
                                 <button type="button" class="ms-dropdown-trigger text-light d-flex align-items-center gap-1 small font-weight-bold" id="currDropdownTrigger">
-                                    <span>{{ $current_curr->sign }} {{ $current_curr->name }}</span>
+                                    @if($is_aed_currency($current_curr))
+                                        @include('includes.dirham_svg')
+                                        <span>{{ $current_curr->name }}</span>
+                                    @else
+                                        <span>{{ $current_curr->sign !== $current_curr->name ? $current_curr->sign . ' ' . $current_curr->name : $current_curr->name }}</span>
+                                    @endif
                                     <i class="fa-solid fa-caret-down ms-1" style="font-size: 10px;"></i>
                                 </button>
                                 <div class="ms-dropdown-menu shadow-lg" id="currDropdownMenu">
-                                    <div class="ms-dropdown-header">{{ __('تغيير العملة') }}</div>
+                                    <div class="ms-dropdown-header">{{ $is_ar ? 'تغيير العملة' : 'Change Currency' }}</div>
                                     @foreach($currencies as $curr)
                                         <a href="{{ route('front.currency.setup', $curr->id) }}" class="ms-dropdown-item {{ $current_curr->id == $curr->id ? 'active' : '' }}">
-                                            @if($curr->flag)
-                                                <img src="{{ asset('storage/images/' . $curr->flag) }}" class="lang-flag" style="width:20px;height:14px;object-fit:cover;">
+                                            @if($is_aed_currency($curr))
+                                                @include('includes.dirham_svg')
+                                                <span>{{ $curr->name }}</span>
+                                            @else
+                                                @if($curr->flag)
+                                                    <img src="{{ asset('storage/images/' . $curr->flag) }}" class="lang-flag" style="width:20px;height:14px;object-fit:cover;">
+                                                @endif
+                                                <span>{{ $curr->sign !== $curr->name ? $curr->sign . ' - ' . $curr->name : $curr->name }}</span>
                                             @endif
-                                            <span>{{ $curr->sign }} - {{ $curr->name }}</span>
                                             @if($current_curr->id == $curr->id)
                                                 <i class="fa-solid fa-check ms-auto" style="color: var(--brand-primary);"></i>
                                             @endif
@@ -2072,9 +2106,8 @@
                     <div class="d-flex gap-3">
                         <div class="flex-grow-1">
                             <select class="form-select small shadow-none" onchange="window.location.href=this.value">
-                                @foreach($languages as $lang)
-                                    <option value="{{ route('front.language.setup', $lang->id) }}" {{ app()->getLocale() == $lang->name ? 'selected' : '' }}>{{ $lang->language }}</option>
-                                @endforeach
+                                <option value="{{ \App\Helpers\SlugHelper::getAlternateUrl('ar', $slug_en ?? null, $slug_ar ?? null) }}" {{ app()->getLocale() == 'ar' ? 'selected' : '' }}>العربية</option>
+                                <option value="{{ \App\Helpers\SlugHelper::getAlternateUrl('en', $slug_en ?? null, $slug_ar ?? null) }}" {{ app()->getLocale() != 'ar' ? 'selected' : '' }}>English</option>
                             </select>
                         </div>
                         <div class="flex-grow-1">

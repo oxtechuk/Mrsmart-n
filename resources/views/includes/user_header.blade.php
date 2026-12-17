@@ -32,41 +32,65 @@
             <!-- Language & Currency For Dashboard -->
             <div class="header__topbar--center d-none d-xl-flex align-items-center gap-4 me-3">
                 @php
-                    $languages = App\Models\Language::where('type', 'Website')->get();
                     $currencies = App\Models\Currency::get();
+                    $current_curr = Session::has('currency') ? $currencies->where('id', Session::get('currency'))->first() : $currencies->where('is_default', 1)->first();
+                    $is_ar = app()->getLocale() === 'ar';
+                    $header_languages = [
+                        ['code' => 'ar', 'label' => 'العربية', 'flag' => 'ar.png'],
+                        ['code' => 'en', 'label' => 'English', 'flag' => 'en.png'],
+                    ];
+                    $is_aed_currency = function ($curr) {
+                        if (!$curr) return false;
+                        $name = strtoupper(trim((string) $curr->name));
+                        $sign = strtoupper(trim((string) $curr->sign));
+                        return $name === 'AED' || $sign === 'AED' || trim((string) $curr->sign) === '֏' || str_contains((string) $curr->name, 'درهم');
+                    };
                 @endphp
 
-                @if($languages->count() > 0)
-                    <div class="dropdown">
-                        <a class="dropdown-toggle text-dark small font-weight-bold text-decoration-none d-flex align-items-center"
-                            href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-globe me-1 text-muted" style="font-size: 16px;"></i>
-                            <span
-                                class="d-none d-lg-inline">{{ Session::has('language') ? App\Models\Language::find(Session::get('language'))->language : App\Models\Language::where('is_default', 1)->first()->language }}</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 8px;">
-                            @foreach($languages as $lang)
-                                <li><a class="dropdown-item py-2"
-                                        href="{{ route('front.language.setup', $lang->id) }}">{{ $lang->language }}</a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+                <div class="dropdown">
+                    <a class="dropdown-toggle text-dark small font-weight-bold text-decoration-none d-flex align-items-center gap-2"
+                        href="#" role="button" data-bs-toggle="dropdown">
+                        <img src="{{ asset('assets/flags/' . ($is_ar ? 'ar.png' : 'en.png')) }}" alt="{{ $is_ar ? 'العربية' : 'English' }}" style="width: 22px; height: 15px; object-fit: cover; border-radius: 2px;">
+                        <span class="d-none d-lg-inline">{{ $is_ar ? 'العربية' : 'English' }}</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 8px;">
+                        @foreach($header_languages as $hLang)
+                            <li>
+                                <a class="dropdown-item py-2 d-flex align-items-center gap-2 {{ app()->getLocale() == $hLang['code'] ? 'active' : '' }}"
+                                    href="{{ \App\Helpers\SlugHelper::getAlternateUrl($hLang['code'], $slug_en ?? null, $slug_ar ?? null) }}">
+                                    <img src="{{ asset('assets/flags/' . $hLang['flag']) }}" alt="{{ $hLang['label'] }}" style="width: 22px; height: 15px; object-fit: cover; border-radius: 2px;">
+                                    <span>{{ $hLang['label'] }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
 
-                @if($currencies->count() > 0)
+                @if($currencies->count() > 0 && $current_curr)
                     <div class="dropdown">
-                        <a class="dropdown-toggle text-dark small font-weight-bold text-decoration-none d-flex align-items-center"
+                        <a class="dropdown-toggle text-dark small font-weight-bold text-decoration-none d-flex align-items-center gap-1"
                             href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-coins me-1 text-muted" style="font-size: 16px;"></i>
-                            <span
-                                class="d-none d-lg-inline">{{ Session::has('currency') ? App\Models\Currency::find(Session::get('currency'))->sign : App\Models\Currency::where('is_default', 1)->first()->sign }}</span>
+                            @if($is_aed_currency($current_curr))
+                                @include('includes.dirham_svg')
+                                <span class="d-none d-lg-inline">{{ $current_curr->name }}</span>
+                            @else
+                                <i class="fas fa-coins me-1 text-muted" style="font-size: 16px;"></i>
+                                <span class="d-none d-lg-inline">{{ $current_curr->sign !== $current_curr->name ? $current_curr->sign . ' ' . $current_curr->name : $current_curr->name }}</span>
+                            @endif
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 8px;">
                             @foreach($currencies as $curr)
-                                <li><a class="dropdown-item py-2"
-                                        href="{{ route('front.currency.setup', $curr->id) }}">{{ $curr->sign }}
-                                        {{ $curr->name }}</a></li>
+                                <li>
+                                    <a class="dropdown-item py-2 d-flex align-items-center gap-2 {{ $current_curr->id == $curr->id ? 'active' : '' }}"
+                                        href="{{ route('front.currency.setup', $curr->id) }}">
+                                        @if($is_aed_currency($curr))
+                                            @include('includes.dirham_svg')
+                                            <span>{{ $curr->name }}</span>
+                                        @else
+                                            <span>{{ $curr->sign !== $curr->name ? $curr->sign . ' ' . $curr->name : $curr->name }}</span>
+                                        @endif
+                                    </a>
+                                </li>
                             @endforeach
                         </ul>
                     </div>

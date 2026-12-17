@@ -56,25 +56,14 @@
     <style>
         .hero__slider--section {
             background: #f8f9fa;
+            width: 100%;
         }
         .hero-slider-img {
             width: 100%;
             height: auto;
-            max-height: 520px;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center;
             display: block;
-            margin: 0 auto;
-        }
-        @media (max-width: 991px) {
-            .hero-slider-img {
-                max-height: 380px;
-            }
-        }
-        @media (max-width: 575px) {
-            .hero-slider-img {
-                max-height: 240px;
-            }
         }
 
         /* Product Tabs Styling */
