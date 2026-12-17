@@ -117,30 +117,55 @@
     }
     .lux-price-container {
         display: flex;
-        align-items: baseline;
-        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
         margin-bottom: 25px;
     }
     .lux-main-price {
         font-family: var(--heading-font);
-        font-size: 2.25rem;
-        font-weight: 700;
+        font-size: 38px !important;
+        font-weight: 800 !important;
         color: var(--lux-primary);
+        line-height: 1.1;
+    }
+    .lux-main-price .dirham-svg-inline {
+        height: 1.28em !important;
+        width: 1.28em !important;
+        vertical-align: -0.2em !important;
     }
     .lux-old-price {
-        font-size:2rem;
-        color: #000000;
-        text-decoration: line-through;
+        font-size: 24px !important;
+        font-weight: 600;
+        color: #8c8c8c !important;
+        text-decoration: line-through !important;
+        text-decoration-thickness: 2px !important;
+        text-decoration-color: #8c8c8c !important;
+        line-height: 1.1;
+    }
+    .lux-old-price .currency-svg-wrapper {
+        text-decoration: line-through !important;
+        text-decoration-thickness: 2px !important;
+        text-decoration-color: #8c8c8c !important;
     }
     .lux-discount-badge {
         background: #dc3545;
         color: #fff;
-        padding: 4px 10px;
+        padding: 5px 12px;
         border-radius: 6px;
-        font-weight: 700;
-        font-size: 14px;
-        vertical-align: middle;
-        margin-left: 10px;
+        font-weight: 800;
+        font-size: 15px;
+        line-height: 1.2;
+        display: inline-flex;
+        align-items: center;
+    }
+    @media (max-width: 575px) {
+        .lux-main-price {
+            font-size: 30px !important;
+        }
+        .lux-old-price {
+            font-size: 20px !important;
+        }
     }
 
     .lux-viewer-count {
@@ -446,9 +471,12 @@
                     </div>
 
                     <div class="lux-price-container mb-3">
-                        <span id="main_price" class="lux-main-price">{{ PriceHelper::grandCurrencyPrice($item) }}</span>
+                        <span id="main_price" class="lux-main-price">{!! PriceHelper::formatPriceHtml(PriceHelper::grandCurrencyPrice($item)) !!}</span>
                         @if ($item->previous_price != 0)
-                            <span class="lux-old-price">{{ PriceHelper::setPreviousPrice($item->previous_price) }}</span>
+                            <span class="lux-old-price">{!! PriceHelper::formatPriceHtml(PriceHelper::setPreviousPrice($item->previous_price)) !!}</span>
+                            @if ($item->previous_price > $item->discount_price)
+                                <span class="lux-discount-badge">-{{ PriceHelper::DiscountPercentage($item) }}</span>
+                            @endif
                         @endif
                     </div>
                     

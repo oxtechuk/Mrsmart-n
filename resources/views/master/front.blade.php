@@ -559,8 +559,16 @@
         .product__card--price .old__price,
         .premium-price-box .price-old {
             font-size: 16px !important;
+            color: #8c8c8c !important;
             text-decoration: line-through !important;
+            text-decoration-thickness: 1.8px !important;
             margin-left: 0 !important;
+        }
+
+        .old__price .currency-svg-wrapper,
+        .price-old .currency-svg-wrapper {
+            text-decoration: line-through !important;
+            text-decoration-thickness: 1.8px !important;
         }
 
         .sidebar-product-item .text-danger {
