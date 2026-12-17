@@ -13,17 +13,48 @@ use Illuminate\Support\Facades\Session;
 
 class PriceHelper
 {
+    private static $cachedDefaultCurrency = null;
+    private static $cachedCurrencies = [];
+    private static $cachedSetting = null;
+
+    private static function getDefaultCurrency()
+    {
+        if (self::$cachedDefaultCurrency === null) {
+            self::$cachedDefaultCurrency = Currency::where('is_default', 1)->first();
+        }
+        return self::$cachedDefaultCurrency;
+    }
+
+    private static function getActiveCurrency()
+    {
+        if (Session::has('currency')) {
+            $id = Session::get('currency');
+            if (!isset(self::$cachedCurrencies[$id])) {
+                self::$cachedCurrencies[$id] = Currency::find($id) ?: self::getDefaultCurrency();
+            }
+            return self::$cachedCurrencies[$id];
+        }
+        return self::getDefaultCurrency();
+    }
+
+    private static function getSetting()
+    {
+        if (self::$cachedSetting === null) {
+            self::$cachedSetting = Setting::first();
+        }
+        return self::$cachedSetting;
+    }
 
     public static function setPrice($price)
     {
-        $curr = Currency::where('is_default', 1)->first();
+        $curr = self::getDefaultCurrency();
         return round($price * $curr->value, 2);
     }
 
     public static function adminCurrencyPrice($price)
     {
-        $curr = Currency::where('is_default', 1)->first();
-        $setting = Setting::first();
+        $curr = self::getDefaultCurrency();
+        $setting = self::getSetting();
         $price = self::testPrice($price * $curr->value, 2);
         if ($setting->currency_direction == 1) {
             return $curr->sign . $price;
@@ -34,26 +65,20 @@ class PriceHelper
 
     public static function adminCurrency()
     {
-        $curr = Currency::where('is_default', 1)->first();
+        $curr = self::getDefaultCurrency();
         return $curr->sign;
     }
 
     public static function storePrice($price)
     {
-        $curr = Currency::where('is_default', 1)->first();
+        $curr = self::getDefaultCurrency();
         return round($price * $curr->value, 2);
     }
 
     public static function setCurrencyPrice($price)
     {
-
-        if (Session::has('currency')) {
-            $curr = Currency::findOrFail(Session::get('currency'));
-        } else {
-            $curr = Currency::where('is_default', 1)->first();
-        }
-
-        $setting = Setting::first();
+        $curr = self::getActiveCurrency();
+        $setting = self::getSetting();
         $price = self::testPrice(round($price * $curr->value, 2));
 
         if ($setting->currency_direction == 1) {
@@ -65,14 +90,9 @@ class PriceHelper
 
     public static function setPreviousPrice($price)
     {
-
-        if (Session::has('currency')) {
-            $curr = Currency::findOrFail(Session::get('currency'));
-        } else {
-            $curr = Currency::where('is_default', 1)->first();
-        }
+        $curr = self::getActiveCurrency();
         if ($price != 0) {
-            $setting = Setting::first();
+            $setting = self::getSetting();
             $price = self::testPrice($price * $curr->value, 2);
             if ($setting->currency_direction == 1) {
                 return $curr->sign . $price;
@@ -88,51 +108,31 @@ class PriceHelper
 
     public static function setConvertPrice($price)
     {
-        if (Session::has('currency')) {
-            $curr = Currency::findOrFail(Session::get('currency'));
-        } else {
-            $curr = Currency::where('is_default', 1)->first();
-        }
+        $curr = self::getActiveCurrency();
         return round($price * $curr->value, 2);
     }
 
     public static function convertPrice($price)
     {
-        if (Session::has('currency')) {
-            $curr = Currency::findOrFail(Session::get('currency'));
-        } else {
-            $curr = Currency::where('is_default', 1)->first();
-        }
+        $curr = self::getActiveCurrency();
         return round($price / $curr->value, 2);
     }
 
     public static function setCurrencySign()
     {
-        if (Session::has('currency')) {
-            $curr = Currency::findOrFail(Session::get('currency'));
-        } else {
-            $curr = Currency::where('is_default', 1)->first();
-        }
+        $curr = self::getActiveCurrency();
         return $curr->sign;
     }
 
     public static function setCurrencyValue()
     {
-        if (Session::has('currency')) {
-            $curr = Currency::findOrFail(Session::get('currency'));
-        } else {
-            $curr = Currency::where('is_default', 1)->first();
-        }
+        $curr = self::getActiveCurrency();
         return $curr->value;
     }
 
     public static function setCurrencyName()
     {
-        if (Session::has('currency')) {
-            $curr = Currency::findOrFail(Session::get('currency'));
-        } else {
-            $curr = Currency::where('is_default', 1)->first();
-        }
+        $curr = self::getActiveCurrency();
         return $curr->name;
     }
 
@@ -147,14 +147,10 @@ class PriceHelper
             }
         }
 
-        if (Session::has('currency')) {
-            $curr = Currency::findOrFail(Session::get('currency'));
-        } else {
-            $curr = Currency::where('is_default', 1)->first();
-        }
+        $curr = self::getActiveCurrency();
         $price = $item->discount_price + $option_price;
 
-        $setting = Setting::first();
+        $setting = self::getSetting();
 
         $price = self::testPrice(round($price * $curr->value, 2));
 
@@ -179,11 +175,6 @@ class PriceHelper
 
         }
 
-        if (Session::has('currency')) {
-            $curr = Currency::findOrFail(Session::get('currency'));
-        } else {
-            $curr = Currency::where('is_default', 1)->first();
-        }
         $price = ($item->discount_price + $option_price);
 
         return $price;

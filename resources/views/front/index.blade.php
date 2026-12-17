@@ -7,14 +7,15 @@
 @section('content')
 
     @php
-        // Fetch products for all dynamic sections to avoid undefined variable errors
-        $recent_products = App\Models\Item::with('category')->whereStatus(1)->orderby('id', 'desc')->take(8)->get();
-        $best_products = App\Models\Item::with('category')->whereStatus(1)->where('is_type', 'best')->orderby('id', 'desc')->take(8)->get();
-        $top_products = App\Models\Item::with('category')->whereStatus(1)->where('is_type', 'top')->orderby('id', 'desc')->take(8)->get();
-        $new_products = App\Models\Item::with('category')->whereStatus(1)->where('is_type', 'new')->orderby('id', 'desc')->take(8)->get();
-        $rating_products = App\Models\Item::with('category')->whereStatus(1)->where('is_type', 'feature')->orderby('id', 'desc')->take(8)->get();
-        $mega_sale_products = App\Models\Item::with('category')->where('previous_price', '>', 0)->whereStatus(1)->orderby('id', 'desc')->take(10)->get();
-        $all_products = App\Models\Item::with('category')->whereStatus(1)->orderby('id', 'desc')->take(8)->get();
+        // Fetch products for all dynamic sections with eager loading to prevent N+1 queries
+        $productRelations = ['category', 'reviews', 'attributes.options'];
+        $recent_products = App\Models\Item::with($productRelations)->whereStatus(1)->orderby('id', 'desc')->take(8)->get();
+        $best_products = App\Models\Item::with($productRelations)->whereStatus(1)->where('is_type', 'best')->orderby('id', 'desc')->take(8)->get();
+        $top_products = App\Models\Item::with($productRelations)->whereStatus(1)->where('is_type', 'top')->orderby('id', 'desc')->take(8)->get();
+        $new_products = App\Models\Item::with($productRelations)->whereStatus(1)->where('is_type', 'new')->orderby('id', 'desc')->take(8)->get();
+        $rating_products = App\Models\Item::with($productRelations)->whereStatus(1)->where('is_type', 'feature')->orderby('id', 'desc')->take(8)->get();
+        $mega_sale_products = App\Models\Item::with($productRelations)->where('previous_price', '>', 0)->whereStatus(1)->orderby('id', 'desc')->take(10)->get();
+        $all_products = $recent_products;
     @endphp
 
     @php
@@ -32,7 +33,8 @@
                     @foreach($active_hero_sliders as $key => $imgKey)
                         <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
                             <img class="slider__thumbnail--img__style5 w-100 hero-slider-img"
-                                src="{{ url('storage/images/' . $hero_banner[$imgKey]) }}" alt="slider-img">
+                                src="{{ url('storage/images/' . $hero_banner[$imgKey]) }}" alt="slider-img"
+                                @if($key === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
                         </div>
                     @endforeach
                 </div>
@@ -193,7 +195,7 @@ display: none;
             <div class="category-slider swiper" style="width: 100%;">
                 <div class="swiper-wrapper">
                     @php
-                        $all_categories = $all_categories_global ?? App\Models\Category::where('status', 1)->orderBy('id', 'desc')->get();
+                        $all_categories = $all_categories_global ?? App\Models\Category::where('status', 1)->withCount('items')->orderBy('id', 'desc')->get();
                     @endphp
 
                     @if(count($all_categories) > 0)
@@ -205,11 +207,11 @@ display: none;
                                         <div class="category-mask-wrapper mx-auto mb-3">
                                             <div class="category-image-container ">
                                                 <img src="{{ $cat->photo ? url('storage/images/' . $cat->photo) : url('/storage/images/placeholder.png') }}"
-                                                    style="width: 80% !important;"                                                    alt="{{ $cat->name }}" loading="lazy">
+                                                    style="width: 80% !important;" alt="{{ $cat->name }}" loading="lazy" decoding="async">
                                             </div>
                                         </div>
                                         <h5 class="font-weight text-dark mb-1" style="font-weight:500 !important">{{ $cat->name }}</h5>
-                                        <span class="text-muted small">{{ count($cat->items) }} {{ __('Items') }}</span>
+                                        <span class="text-muted small">{{ $cat->items_count ?? 0 }} {{ __('Items') }}</span>
                                     </div>
                                 </a>
                             </div>
@@ -395,12 +397,10 @@ p.text-white.h5.font-weight-light {
                                                 <div class="product__card--thumbnail">
                                                     <a class="product__card--thumbnail__link display-block"
                                                         href="{{ route('front.product', $item->slug) }}">
+                                                        @php $cardImg = ($item->thumbnail ?: $item->photo) ? url('storage/images/' . ($item->thumbnail ?: $item->photo)) : url('/storage/images/placeholder.png'); @endphp
                                                         <img class="product__card--thumbnail__img product__primary--img"
-                                                            src="{{ $item->photo ? url('storage/images/' . $item->photo) : url('/storage/images/placeholder.png') }}"
-                                                            alt="{{ $item->name }}" loading="lazy">
-                                                        <img class="product__card--thumbnail__img product__secondary--img"
-                                                            src="{{ $item->photo ? url('storage/images/' . $item->photo) : url('/storage/images/placeholder.png') }}"
-                                                            alt="{{ $item->name }}" loading="lazy">
+                                                            src="{{ $cardImg }}"
+                                                            alt="{{ $item->name }}" loading="lazy" decoding="async">
                                                     </a>
                                                     @if($item->previous_price != 0)
                                                         <span
@@ -540,15 +540,15 @@ p.text-white.h5.font-weight-light {
                             <div class="sidebar-body p-3 overflow-auto flex-grow-1" style="max-height: 520px;">
                                 @php
                                     $sidebar_ids = isset($campaign_banner['sidebar_products']) ? $campaign_banner['sidebar_products'] : [];
-                                    $sidebar_products = App\Models\Item::whereIn('id', $sidebar_ids)->get();
+                                    $sidebar_products = App\Models\Item::with(['reviews', 'attributes.options'])->whereIn('id', $sidebar_ids)->get();
                                 @endphp
                                 @forelse($sidebar_products as $p)
                                     <div
                                         class="sidebar-product-item d-flex align-items-center gap-3 mb-3 bg-white p-2 rounded shadow-sm transition-all hover-translate-x border">
                                         <div class="item-img" style="flex: 0 0 70px;">
                                             <a href="{{ route('front.product', $p->slug) }}">
-                                                <img src="{{ url('storage/images/' . $p->photo) }}" alt="{{ $p->name }}"
-                                                    class="img-fluid rounded"
+                                                <img src="{{ url('storage/images/' . ($p->thumbnail ?: $p->photo)) }}" alt="{{ $p->name }}"
+                                                    class="img-fluid rounded" loading="lazy" decoding="async"
                                                     style="width: 70px; height: 70px; object-fit: contain;">
                                             </a>
                                         </div>
@@ -695,7 +695,7 @@ p.text-white.h5.font-weight-light {
             @if(isset($section['category_id']) && $section['category_id'])
                 @php
                     $h_category = App\Models\Category::find($section['category_id']);
-                    $category_products = $h_category ? $h_category->items()->with('category')->whereStatus(1)->orderby('id', 'desc')->take(8)->get() : collect();
+                    $category_products = $h_category ? $h_category->items()->with(['category', 'reviews', 'attributes.options'])->whereStatus(1)->orderby('id', 'desc')->take(8)->get() : collect();
                 @endphp
                 @if($h_category && $category_products->count() > 0)
                     <section class="product__section section--padding bg-white pt-0 pb-5 reveal" data-anim="animate__fadeIn{{ $loop->index % 2 == 0 ? 'Right' : 'Left' }}">
@@ -763,12 +763,10 @@ p.text-white.h5.font-weight-light {
                                             <div class="product__card--thumbnail">
                                                 <a class="product__card--thumbnail__link display-block"
                                                     href="{{ route('front.product', $item->slug) }}">
+                                                    @php $cardImg = ($item->thumbnail ?: $item->photo) ? url('storage/images/' . ($item->thumbnail ?: $item->photo)) : url('/storage/images/placeholder.png'); @endphp
                                                     <img class="product__card--thumbnail__img product__primary--img"
-                                                        src="{{ $item->photo ? url('storage/images/' . $item->photo) : url('/storage/images/placeholder.png') }}"
-                                                        alt="{{ $item->name }}" loading="lazy">
-                                                    <img class="product__card--thumbnail__img product__secondary--img"
-                                                        src="{{ $item->photo ? url('storage/images/' . $item->photo) : url('/storage/images/placeholder.png') }}"
-                                                        alt="{{ $item->name }}" loading="lazy">
+                                                        src="{{ $cardImg }}"
+                                                        alt="{{ $item->name }}" loading="lazy" decoding="async">
                                                 </a>
                                                 @if($item->previous_price > $item->discount_price)
                                                     <span class="product__badge">{{ PriceHelper::DiscountPercentage($item) }}</span>
@@ -845,12 +843,10 @@ p.text-white.h5.font-weight-light {
                             <div class="product__card--thumbnail">
                                 <a class="product__card--thumbnail__link display-block"
                                     href="{{ route('front.product', $item->slug) }}">
+                                    @php $cardImg = ($item->thumbnail ?: $item->photo) ? url('storage/images/' . ($item->thumbnail ?: $item->photo)) : url('/storage/images/placeholder.png'); @endphp
                                     <img class="product__card--thumbnail__img product__primary--img"
-                                        src="{{ $item->photo ? url('storage/images/' . $item->photo) : url('/storage/images/placeholder.png') }}"
-                                        alt="{{ $item->name }}">
-                                    <img class="product__card--thumbnail__img product__secondary--img"
-                                        src="{{ $item->photo ? url('storage/images/' . $item->photo) : url('/storage/images/placeholder.png') }}"
-                                        alt="{{ $item->name }}">
+                                        src="{{ $cardImg }}"
+                                        alt="{{ $item->name }}" loading="lazy" decoding="async">
                                 </a>
                                 @if($item->previous_price > $item->discount_price)
                                     <span class="product__badge">{{ PriceHelper::DiscountPercentage($item) }}</span>
@@ -955,7 +951,7 @@ p.text-white.h5.font-weight-light {
                                         <select name="category"
                                             class="search__filter--select__field category-select w-100 border bg-light">
                                             <option value="">{{ __('Category') }}</option>
-                                            @foreach(App\Models\Category::whereStatus(1)->get() as $cat)
+                                            @foreach($all_categories_global ?? App\Models\Category::whereStatus(1)->get() as $cat)
                                                 <option value="{{ $cat->slug }}" data-id="{{ $cat->id }}">{{ $cat->name }}
                                                 </option>
                                             @endforeach

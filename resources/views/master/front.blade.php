@@ -1,5 +1,9 @@
+@php
+    $__activeLangRow = DB::table('languages')->where('name', app()->getLocale())->first();
+    $__isRtl = $__activeLangRow && $__activeLangRow->rtl == 1;
+@endphp
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @if (($lang = DB::table('languages')->where('name', app()->getLocale())->first()) && $lang->rtl == 1) dir="rtl" @endif>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @if ($__isRtl) dir="rtl" @endif>
 
 <head>
     <meta charset="UTF-8">
@@ -44,9 +48,15 @@
     <link rel="icon" type="image/png" href="{{ url('storage/images/' . $setting->favicon) }}">
     <link rel="apple-touch-icon" href="{{ url('storage/images/' . $setting->favicon) }}">
 
+    <!-- Preconnect to CDNs for faster asset loading -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <!-- New Template CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" media="print" onload="this.media='all'">
     <!-- FontAwesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
@@ -58,10 +68,10 @@
     <link rel="stylesheet" href="{{ asset('assets/front/css/custom-fonts.css') }}">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Animate.css for Premium Animations -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Animate.css (non-blocking) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" media="print" onload="this.media='all'">
 
-    @if (($lang = DB::table('languages')->where('name', app()->getLocale())->first()) && $lang->rtl == 1)
+    @if ($__isRtl)
         <link rel="stylesheet" href="{{ asset('assets/front/css/front-rtl.css') }}">
     @endif
 
@@ -87,14 +97,14 @@
             }
         });
     </script>
-    <!-- JS Files in Head to fix $ undefined for inline scripts -->
+    <!-- JS Files: jQuery/plugins synchronous for inline $, rest deferred for fast First Paint -->
     <script src="{{ asset('assets/front/js/plugins.min.js') }}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
-    <script src="{{ asset('assets/front/js/scripts.min.js') }}"></script>
-    <script src="{{ asset('assets/front/js/myscript.js?v=' . time()) }}"></script>
-    <script src="{{ asset('assets/front/js/lazy.min.js') }}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js" defer></script>
+    <script src="{{ asset('assets/front/js/scripts.min.js') }}" defer></script>
+    <script src="{{ asset('assets/front/js/myscript.js?v=' . (@filemtime(public_path('assets/front/js/myscript.js')) ?: '1')) }}" defer></script>
+    <script src="{{ asset('assets/front/js/lazy.min.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
 
 
     <style>
@@ -1369,7 +1379,7 @@
 
     <!-- Start header area -->
         @php
-            $all_categories_global = App\Models\Category::whereStatus(1)->get();
+            $all_categories_global = App\Models\Category::whereStatus(1)->withCount('items')->get();
             $all_brands_global = App\Models\Brand::whereStatus(1)->get();
             $all_years_global = App\Models\Year::orderBy('name', 'desc')->get();
             $currencies = App\Models\Currency::get();

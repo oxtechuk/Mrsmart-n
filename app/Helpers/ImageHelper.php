@@ -11,9 +11,12 @@ class ImageHelper
     /**
      * Direct Save to Public Directory (Shared Hosting Friendly)
      */
-    private static function safeSave($file, $path, $maxWidth = 1200, $maxHeight = 1200, $quality = 80)
+    private static function safeSave($file, $path, $maxWidth = 1200, $maxHeight = 1200, $quality = 78)
     {
-        $name = 'OM_' . time() . Str::random(8) . '.' . $file->getClientOriginalExtension();
+        $extension = strtolower($file->getClientOriginalExtension());
+        $canWebp = in_array($extension, ['jpg', 'jpeg', 'png']) && (function_exists('imagewebp') || extension_loaded('imagick'));
+        $saveExt = $canWebp ? 'webp' : $extension;
+        $name = 'OM_' . time() . Str::random(8) . '.' . $saveExt;
 
         // Use public_path to ensure we write directly to where the web server can see
         $targetDir = public_path('storage/' . $path);
@@ -26,9 +29,8 @@ class ImageHelper
         $fullPath = $targetDir . '/' . $name;
 
         try {
-            $extension = strtolower($file->getClientOriginalExtension());
-            // Skip processing for animated GIFs to preserve animation
-            if ($extension === 'gif') {
+            // Skip processing for animated GIFs and SVGs
+            if (in_array($extension, ['gif', 'svg'])) {
                 $file->move($targetDir, $name);
             } elseif (extension_loaded('gd') || extension_loaded('imagick')) {
                 $image = Image::make($file);
@@ -36,13 +38,19 @@ class ImageHelper
                     $constraint->aspectRatio();
                     $constraint->upsize();
                 });
-                $image->save($fullPath, $quality);
+                if ($canWebp) {
+                    $image->encode('webp', $quality)->save($fullPath);
+                } else {
+                    $image->save($fullPath, $quality);
+                }
             } else {
                 // Fallback: move file directly
+                $name = 'OM_' . time() . Str::random(8) . '.' . $extension;
                 $file->move($targetDir, $name);
             }
         } catch (\Exception $e) {
-            // Failure in processing? Fallback to direct move
+            // Failure in processing? Fallback to direct move with original extension
+            $name = 'OM_' . time() . Str::random(8) . '.' . $extension;
             $file->move($targetDir, $name);
         }
 
@@ -77,14 +85,18 @@ class ImageHelper
                     @unlink($oldFile);
             }
 
-            $photoName = self::safeSave($file, $path, 1000, 1000, 85);
+            $photoName = self::safeSave($file, $path, 1000, 1000, 78);
             $thumbnailName = 'THUMB_' . $photoName;
             $targetDir = public_path('storage/' . $path);
 
             try {
                 if (extension_loaded('gd') || extension_loaded('imagick')) {
-                    $thumbnail = Image::make($file)->fit(300, 300);
-                    $thumbnail->save($targetDir . '/' . $thumbnailName, 75);
+                    $thumbnail = Image::make($targetDir . '/' . $photoName)->fit(400, 400);
+                    if (str_ends_with(strtolower($thumbnailName), '.webp')) {
+                        $thumbnail->encode('webp', 72)->save($targetDir . '/' . $thumbnailName);
+                    } else {
+                        $thumbnail->save($targetDir . '/' . $thumbnailName, 72);
+                    }
                 } else {
                     $thumbnailName = $photoName;
                 }
