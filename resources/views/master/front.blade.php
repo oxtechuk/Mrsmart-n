@@ -508,19 +508,82 @@
         }
         
         .lang-flag-trigger {
-            width: 22px !important;
-            height: 15px !important;
+            width: 26px !important;
+            height: 18px !important;
             object-fit: cover !important;
             border-radius: 2px;
             box-shadow: 0 0 2px rgba(0,0,0,0.25);
         }
 
         .dirham-svg-icon {
-            width: 16px;
-            height: 16px;
+            width: 20px;
+            height: 20px;
             display: inline-block;
             vertical-align: middle;
             flex-shrink: 0;
+        }
+
+        .header__switchers .ms-dropdown-trigger {
+            font-size: 14px !important;
+        }
+
+        /* Prominent Product & Card Prices + Dirham Symbol */
+        .dirham-svg-inline {
+            height: 1.2em !important;
+            width: 1.2em !important;
+            display: inline-block !important;
+            vertical-align: -0.18em !important;
+            margin: 0 0.14em !important;
+        }
+
+        .product__card--price {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .product__card--price .current__price,
+        .premium-price-box .price-current {
+            font-size: 21px !important;
+            font-weight: 800 !important;
+            line-height: 1.3 !important;
+        }
+
+        .product__card--price .old__price,
+        .premium-price-box .price-old {
+            font-size: 15px !important;
+            margin-left: 0 !important;
+        }
+
+        .sidebar-product-item .text-danger {
+            font-size: 16px !important;
+            font-weight: 800 !important;
+        }
+
+        .product__details--info__price .current__price,
+        #main_price {
+            font-size: 32px !important;
+            font-weight: 800 !important;
+        }
+
+        .product__details--info__price .old__price {
+            font-size: 20px !important;
+        }
+
+        @media (max-width: 575px) {
+            .product__card--price .current__price,
+            .premium-price-box .price-current {
+                font-size: 17px !important;
+            }
+            .product__card--price .old__price,
+            .premium-price-box .price-old {
+                font-size: 13px !important;
+            }
+            .product__details--info__price .current__price,
+            #main_price {
+                font-size: 26px !important;
+            }
         }
         
         /* Custom Dropdown Switchers */
@@ -2826,7 +2889,7 @@ window.addEventListener('scroll', () => {
     <!-- Custom Currency Symbol Replacer -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            const dirhamSvgHTML = '<svg class="dirham-svg-inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="height:1em;width:1em;display:inline-block;vertical-align:-0.14em;margin:0 0.12em;" aria-label="AED" role="img">'
+            const dirhamSvgHTML = '<svg class="dirham-svg-inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="height:1.2em;width:1.2em;display:inline-block;vertical-align:-0.18em;margin:0 0.14em;" aria-label="AED" role="img">'
                 + '<path fill-rule="evenodd" clip-rule="evenodd" d="M4.6 3C5.3 3.7 5.7 4.7 5.7 6.2V17.8C5.7 19.3 5.3 20.3 4.6 21H11.5C16.8 21 20.2 17.4 20.2 12C20.2 6.6 16.8 3 11.5 3H4.6ZM8.5 5.2H11.2C14.9 5.2 17.2 7.8 17.2 12C17.2 16.2 14.9 18.8 11.2 18.8H8.5V5.2Z"/>'
                 + '<path d="M2 8.2C2.5 8.8 3.3 9 4.4 9H19.6C21 9 22 9.9 22 11.2C21.5 10.7 20.7 10.9 19.6 10.9H4.4C2.9 10.9 2 10 2 8.2Z"/>'
                 + '<path d="M2 12.8C2.5 13.4 3.3 13.6 4.4 13.6H19.6C21 13.6 22 14.5 22 15.8C21.5 15.3 20.7 15.5 19.6 15.5H4.4C2.9 15.5 2 14.6 2 12.8Z"/>'
