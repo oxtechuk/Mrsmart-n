@@ -529,11 +529,16 @@
 
         /* Prominent Product & Card Prices + Dirham Symbol */
         .dirham-svg-inline {
-            height: 1.2em !important;
-            width: 1.2em !important;
+            height: 1.25em !important;
+            width: 1.25em !important;
             display: inline-block !important;
-            vertical-align: -0.18em !important;
+            vertical-align: -0.2em !important;
             margin: 0 0.14em !important;
+        }
+
+        .product__card--title a {
+            font-size: 16px !important;
+            font-weight: 700 !important;
         }
 
         .product__card--price {
@@ -541,18 +546,20 @@
             align-items: baseline;
             flex-wrap: wrap;
             gap: 8px;
+            margin-bottom: 10px;
         }
 
         .product__card--price .current__price,
         .premium-price-box .price-current {
-            font-size: 21px !important;
+            font-size: 22px !important;
             font-weight: 800 !important;
             line-height: 1.3 !important;
         }
 
         .product__card--price .old__price,
         .premium-price-box .price-old {
-            font-size: 15px !important;
+            font-size: 16px !important;
+            text-decoration: line-through !important;
             margin-left: 0 !important;
         }
 
@@ -2888,14 +2895,13 @@ window.addEventListener('scroll', () => {
 
     <!-- Custom Currency Symbol Replacer -->
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const dirhamSvgHTML = '<svg class="dirham-svg-inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="height:1.2em;width:1.2em;display:inline-block;vertical-align:-0.18em;margin:0 0.14em;" aria-label="AED" role="img">'
+        (function() {
+            const dirhamSvgHTML = '<svg class="dirham-svg-inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="height:1.25em;width:1.25em;display:inline-block;vertical-align:-0.2em;margin:0 0.14em;" aria-label="AED" role="img">'
                 + '<path fill-rule="evenodd" clip-rule="evenodd" d="M4.6 3C5.3 3.7 5.7 4.7 5.7 6.2V17.8C5.7 19.3 5.3 20.3 4.6 21H11.5C16.8 21 20.2 17.4 20.2 12C20.2 6.6 16.8 3 11.5 3H4.6ZM8.5 5.2H11.2C14.9 5.2 17.2 7.8 17.2 12C17.2 16.2 14.9 18.8 11.2 18.8H8.5V5.2Z"/>'
                 + '<path d="M2 8.2C2.5 8.8 3.3 9 4.4 9H19.6C21 9 22 9.9 22 11.2C21.5 10.7 20.7 10.9 19.6 10.9H4.4C2.9 10.9 2 10 2 8.2Z"/>'
                 + '<path d="M2 12.8C2.5 13.4 3.3 13.6 4.4 13.6H19.6C21 13.6 22 14.5 22 15.8C21.5 15.3 20.7 15.5 19.6 15.5H4.4C2.9 15.5 2 14.6 2 12.8Z"/>'
                 + '</svg>';
 
-            const currencyRegex = /֏|(?<![A-Za-z])AED(?![A-Za-z])|د\.إ/g;
             const skippedTags = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'TITLE', 'NOSCRIPT', 'SVG']);
 
             function shouldSkipElement(el) {
@@ -2906,30 +2912,39 @@ window.addEventListener('scroll', () => {
                 return false;
             }
 
+            function replaceCurrencyTokens(text) {
+                let changed = false;
+                const html = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                    .replace(/(֏|د\.إ)|([A-Za-z]?)AED([A-Za-z]?)/g, function(match, sym, before, after) {
+                        if (sym) {
+                            changed = true;
+                            return dirhamSvgHTML;
+                        }
+                        if (before || after) {
+                            return match;
+                        }
+                        changed = true;
+                        return dirhamSvgHTML;
+                    });
+                return changed ? html : null;
+            }
+
             function replaceInNodes(node) {
                 if (!node) return;
                 if (node.nodeType === 3) {
                     const text = node.nodeValue;
-                    if (!text || !currencyRegex.test(text)) return;
-                    currencyRegex.lastIndex = 0;
+                    if (!text || (text.indexOf('AED') === -1 && text.indexOf('֏') === -1 && text.indexOf('د.إ') === -1)) return;
 
-                    if (node.parentNode && (shouldSkipElement(node.parentNode) || node.parentNode.closest && node.parentNode.closest('#currDropdownWrapper, .currency-svg-wrapper, .no-currency-svg'))) {
+                    if (node.parentNode && (shouldSkipElement(node.parentNode) || (node.parentNode.closest && node.parentNode.closest('#currDropdownWrapper, .currency-svg-wrapper, .no-currency-svg')))) {
                         return;
                     }
 
+                    const replacedHtml = replaceCurrencyTokens(text);
+                    if (!replacedHtml) return;
+
                     const span = document.createElement('span');
                     span.className = 'currency-svg-wrapper';
-                    const parts = text.split(currencyRegex);
-                    for (let i = 0; i < parts.length; i++) {
-                        if (parts[i]) {
-                            span.appendChild(document.createTextNode(parts[i]));
-                        }
-                        if (i < parts.length - 1) {
-                            const temp = document.createElement('span');
-                            temp.innerHTML = dirhamSvgHTML;
-                            span.appendChild(temp.firstChild);
-                        }
-                    }
+                    span.innerHTML = replacedHtml;
                     if (node.parentNode) {
                         node.parentNode.replaceChild(span, node);
                     }
@@ -2941,23 +2956,29 @@ window.addEventListener('scroll', () => {
                 }
             }
 
-            // Initial run
-            replaceInNodes(document.body);
-
-            // Re-run for dynamic AJAX & variation price updates
-            const observer = new MutationObserver(function(mutations) {
-                mutations.forEach(function(mutation) {
-                    if (mutation.type === 'characterData') {
-                        replaceInNodes(mutation.target);
-                    } else {
-                        mutation.addedNodes.forEach(function(node) {
-                            replaceInNodes(node);
-                        });
-                    }
+            function initCurrencyReplacer() {
+                if (!document.body) return;
+                replaceInNodes(document.body);
+                const observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                        if (mutation.type === 'characterData') {
+                            replaceInNodes(mutation.target);
+                        } else {
+                            mutation.addedNodes.forEach(function(node) {
+                                replaceInNodes(node);
+                            });
+                        }
+                    });
                 });
-            });
-            observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-        });
+                observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCurrencyReplacer);
+            } else {
+                initCurrencyReplacer();
+            }
+        })();
     </script>
 </body>
 

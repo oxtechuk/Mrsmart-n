@@ -385,7 +385,6 @@ p.text-white.h5.font-weight-light {
                             ['id' => 'rating', 'items' => $rating_products],
                         ];
                     @endphp
-                    ,
                     @foreach($product_tabs as $tab)
                         <div id="{{ $tab['id'] }}" class="tab-pane fade @if($loop->first) show active @endif" role="tabpanel">
                             <div class="product__wrapper">
@@ -457,10 +456,10 @@ p.text-white.h5.font-weight-light {
                                                     </h5>
                                                     <div class="product__card--price">
                                                         <span
-                                                            class="current__price text-primary">{{ PriceHelper::grandCurrencyPrice($item) }}</span>
+                                                            class="current__price text-primary">{!! PriceHelper::formatPriceHtml(PriceHelper::grandCurrencyPrice($item)) !!}</span>
                                                         @if($item->previous_price != 0)
                                                             <span class="old__price">
-                                                                {{ PriceHelper::setPreviousPrice($item->previous_price) }}</span>
+                                                                {!! PriceHelper::formatPriceHtml(PriceHelper::setPreviousPrice($item->previous_price)) !!}</span>
                                                         @endif
                                                     </div>
                                                     <div class="product__card--footer">
@@ -558,10 +557,10 @@ p.text-white.h5.font-weight-light {
                                                     class="text-dark font-weight-bold text-decoration-none">{{ $p->name }}</a></h6>
                                             <div class="d-flex align-items-center gap-2">
                                                 <span
-                                                    class="text-danger font-weight-black small">{{ PriceHelper::grandCurrencyPrice($p) }}</span>
+                                                    class="text-danger font-weight-black small">{!! PriceHelper::formatPriceHtml(PriceHelper::grandCurrencyPrice($p)) !!}</span>
                                                 @if($p->previous_price != 0)
                                                     <span
-                                                        class="text-muted extra-small text-decoration-line-through">{{ PriceHelper::setPreviousPrice($p->previous_price) }}</span>
+                                                        class="text-muted extra-small text-decoration-line-through">{!! PriceHelper::formatPriceHtml(PriceHelper::setPreviousPrice($p->previous_price)) !!}</span>
                                                 @endif
                                             </div>
                                             <div class="rating d-flex gap-1 mt-1">
@@ -802,10 +801,10 @@ p.text-white.h5.font-weight-light {
                                                 </h5>
                                                 <div class="product__card--price mb-3">
                                                     <span
-                                                        class="current__price text-dark font-weight-black h6">{{ PriceHelper::grandCurrencyPrice($item) }}</span>
+                                                        class="current__price text-dark font-weight-black h6">{!! PriceHelper::formatPriceHtml(PriceHelper::grandCurrencyPrice($item)) !!}</span>
                                                     @if($item->previous_price > $item->discount_price)
                                                         <span
-                                                            class="old__price text-muted text-decoration-line-through x-small ms-1">{{ PriceHelper::setPreviousPrice($item->previous_price) }}</span>
+                                                            class="old__price text-muted text-decoration-line-through x-small ms-1">{!! PriceHelper::formatPriceHtml(PriceHelper::setPreviousPrice($item->previous_price)) !!}</span>
                                                     @endif
                                                 </div>
                                                 <div class="product__card--footer">
@@ -885,10 +884,10 @@ p.text-white.h5.font-weight-light {
                                         style="font-size: 14px; line-height: 21px;">{{ $item->name }}</a></h5>
                                 <div class="product__card--price mb-3">
                                     <span
-                                        class="current__price text-dark font-weight-black h6">{{ PriceHelper::grandCurrencyPrice($item) }}</span>
+                                        class="current__price text-dark font-weight-black h6">{!! PriceHelper::formatPriceHtml(PriceHelper::grandCurrencyPrice($item)) !!}</span>
                                     @if($item->previous_price > $item->discount_price)
                                         <span
-                                            class="old__price text-muted text-decoration-line-through x-small ms-1">{{ PriceHelper::setPreviousPrice($item->previous_price) }}</span>
+                                            class="old__price text-muted text-decoration-line-through x-small ms-1">{!! PriceHelper::formatPriceHtml(PriceHelper::setPreviousPrice($item->previous_price)) !!}</span>
                                     @endif
                                 </div>
                                 <div class="product__card--footer">

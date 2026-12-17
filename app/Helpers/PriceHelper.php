@@ -505,4 +505,18 @@ class PriceHelper
         Session::put('shipping_address', $shipping);
     }
 
+    public static function formatPriceHtml($priceText)
+    {
+        $escaped = e((string) $priceText);
+        $svg = '<svg class="dirham-svg-inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-label="AED" role="img">'
+            . '<path fill-rule="evenodd" clip-rule="evenodd" d="M4.6 3C5.3 3.7 5.7 4.7 5.7 6.2V17.8C5.7 19.3 5.3 20.3 4.6 21H11.5C16.8 21 20.2 17.4 20.2 12C20.2 6.6 16.8 3 11.5 3H4.6ZM8.5 5.2H11.2C14.9 5.2 17.2 7.8 17.2 12C17.2 16.2 14.9 18.8 11.2 18.8H8.5V5.2Z"/>'
+            . '<path d="M2 8.2C2.5 8.8 3.3 9 4.4 9H19.6C21 9 22 9.9 22 11.2C21.5 10.7 20.7 10.9 19.6 10.9H4.4C2.9 10.9 2 10 2 8.2Z"/>'
+            . '<path d="M2 12.8C2.5 13.4 3.3 13.6 4.4 13.6H19.6C21 13.6 22 14.5 22 15.8C21.5 15.3 20.7 15.5 19.6 15.5H4.4C2.9 15.5 2 14.6 2 12.8Z"/>'
+            . '</svg>';
+
+        return '<span class="currency-svg-wrapper">'
+            . preg_replace('/֏|(?<![A-Za-z])AED(?![A-Za-z])|د\.إ/u', $svg, $escaped)
+            . '</span>';
+    }
+
 }
